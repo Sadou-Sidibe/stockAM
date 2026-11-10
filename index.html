@@ -16,7 +16,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STOCKAM — Logiciel de gestion de stock, ventes et caisse pour commerces en Afrique de l'Ouest</title>
-<meta name="description" content="STOCKAM est l'application de gestion de stock, de ventes et de comptabilité pour les commerces en Afrique de l'Ouest. Installable comme une app sur téléphone, sans matériel de caisse. Essai gratuit de 14 jours dès 3 000 F CFA/mois.">
+<meta name="description" content="STOCKAM est l'application de gestion de stock, de ventes et de comptabilité pour les commerces en Afrique de l'Ouest. Installable comme une app sur téléphone, sans matériel de caisse. Essai gratuit de 14 jours dès 5 900 F CFA/mois.">
 <meta name="keywords" content="gestion de stock, logiciel de caisse, gestion commerce Afrique de l'Ouest, application PWA commerce, comptabilité PME, livre journal, gestion de boutique, logiciel gestion commerciale Mali Sénégal Côte d'Ivoire">
 <meta name="robots" content="index, follow">
 <meta name="author" content="STOCKAM">
@@ -54,9 +54,8 @@
   "description": "Application de gestion de stock, de ventes, de caisse et de comptabilité pour les commerces en Afrique de l'Ouest, installable comme une Progressive Web App.",
   "url": "https://app.stockam.app/",
   "offers": [
-    { "@type": "Offer", "name": "Starter", "price": "3000", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Jusqu'à 50 produits, 1 utilisateur, ventes, stock et journal comptable." },
-    { "@type": "Offer", "name": "Business", "price": "7500", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Produits illimités, jusqu'à 3 utilisateurs, clients et fournisseurs inclus." },
-    { "@type": "Offer", "name": "Pro", "price": "15000", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Utilisateurs illimités, statistiques et bénéfices, export PDF, support prioritaire." }
+    { "@type": "Offer", "name": "Business", "price": "5900", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Produits illimités, jusqu'à 3 utilisateurs, ventes, stock, journal comptable, clients et fournisseurs, statistiques et bénéfices." },
+    { "@type": "Offer", "name": "Pro", "price": "11900", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Tout le plan Business, utilisateurs illimités, export PDF, support prioritaire." }
   ]
 }
 </script>
@@ -244,7 +243,7 @@
   .billing-toggle button.active{background:var(--orange); color:#1a0a00;}
   .billing-toggle .save-pill{font-family:'IBM Plex Mono',monospace; font-size:.66rem; background:rgba(22,163,74,0.18); color:var(--green-soft); padding:2px 7px; border-radius:6px;}
   .billing-wrap{display:flex; justify-content:center;}
-  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:820px; margin:0 auto;}
   .plan{background:var(--ink-soft); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:32px 28px; display:flex; flex-direction:column; position:relative;}
   .plan.pop{border-color:rgba(249,115,22,0.5); box-shadow:0 0 0 1px rgba(249,115,22,0.2), 0 30px 60px -30px rgba(249,115,22,0.4);}
   .plan-tag{position:absolute; top:-13px; left:28px; background:var(--orange); color:#1a0a00; font-size:.7rem; font-weight:700; padding:5px 12px; border-radius:999px;}
@@ -656,7 +655,7 @@
     <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
       <div class="eyebrow eyebrow-dark" style="margin-left:auto; margin-right:auto;"><span class="pip"></span> Tarifs</div>
       <h2>Un plan pour chaque taille de commerce.</h2>
-      <p>14 jours gratuits sur les trois formules, sans carte bancaire. Changez de plan à tout moment.</p>
+      <p>14 jours gratuits sur les deux formules, sans carte bancaire. Changez de plan à tout moment.</p>
     </div>
 
     <div class="billing-wrap reveal">
@@ -667,29 +666,11 @@
     </div>
 
     <div class="plans reveal">
-      <div class="plan">
-        <h3>Starter</h3>
-        <p class="plan-desc">Idéal pour démarrer et gérer un petit commerce seul.</p>
-        <div class="plan-price"><span class="amt" data-monthly="3 000" data-annual="30 000" data-monthly-equiv="2 500">3 000</span> <span class="per">F CFA / mois</span></div>
-        <div class="plan-note" data-annual-note> </div>
-        <div class="plan-trial">14 jours gratuits</div>
-        <ul class="plan-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Produits (50 max)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> 1 utilisateur</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Ventes &amp; stock</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Journal comptable</li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg> Clients &amp; fournisseurs</li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg> Statistiques &amp; bénéfices</li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg> Export PDF</li>
-        </ul>
-        <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-ghost btn-block">Choisir Starter</a>
-      </div>
-
       <div class="plan pop">
         <div class="plan-tag">Le plus populaire</div>
         <h3>Business</h3>
-        <p class="plan-desc">Pour les commerces en croissance qui gèrent une équipe.</p>
-        <div class="plan-price"><span class="amt" data-monthly="7 500" data-annual="75 000" data-monthly-equiv="6 250">7 500</span> <span class="per">F CFA / mois</span></div>
+        <p class="plan-desc">Tout pour gérer votre commerce et suivre vos bénéfices.</p>
+        <div class="plan-price"><span class="amt" data-monthly="5 900" data-annual="59 000" data-monthly-equiv="4 917">5 900</span> <span class="per">F CFA / mois</span></div>
         <div class="plan-note" data-annual-note> </div>
         <div class="plan-trial">14 jours gratuits</div>
         <ul class="plan-feats">
@@ -698,7 +679,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Ventes &amp; stock</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Journal comptable</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Clients &amp; fournisseurs</li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg> Statistiques &amp; bénéfices</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Statistiques &amp; bénéfices</li>
           <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg> Export PDF</li>
         </ul>
         <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-primary btn-block">Choisir Business</a>
@@ -706,8 +687,8 @@
 
       <div class="plan">
         <h3>Pro</h3>
-        <p class="plan-desc">Pour piloter votre commerce comme un professionnel.</p>
-        <div class="plan-price"><span class="amt" data-monthly="15 000" data-annual="150 000" data-monthly-equiv="12 500">15 000</span> <span class="per">F CFA / mois</span></div>
+        <p class="plan-desc">Pour les équipes : utilisateurs illimités et rapports PDF.</p>
+        <div class="plan-price"><span class="amt" data-monthly="11 900" data-annual="119 000" data-monthly-equiv="9 917">11 900</span> <span class="per">F CFA / mois</span></div>
         <div class="plan-note" data-annual-note> </div>
         <div class="plan-trial">14 jours gratuits</div>
         <ul class="plan-feats">
@@ -777,7 +758,7 @@
     <div class="faq-list reveal">
       <div class="faq-item">
         <button class="faq-q">Pourquoi payer alors qu'un cahier est gratuit ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Un cahier ne calcule rien, ne vous alerte pas avant une rupture de stock et disparaît en cas de perte, de vol ou de dégât des eaux. Pour 3 000 F CFA par mois, moins qu'un plein de crédit téléphonique, STOCKAM fait ces calculs à votre place et garde vos données en sécurité, consultables depuis n'importe quel appareil.</p></div>
+        <div class="faq-a"><p>Un cahier ne calcule rien, ne vous alerte pas avant une rupture de stock et disparaît en cas de perte, de vol ou de dégât des eaux. Pour 5 900 F CFA par mois, soit moins de 200 F CFA par jour, STOCKAM fait ces calculs à votre place et garde vos données en sécurité, consultables depuis n'importe quel appareil.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Dois-je installer un logiciel ou acheter du matériel de caisse ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
