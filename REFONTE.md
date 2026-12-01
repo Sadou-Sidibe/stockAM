@@ -196,11 +196,9 @@ Les emplacements visibles sur le site sont surlignés en jaune (classe `.todo`).
 | **Relecture par un juriste** (bandeau « BROUILLON » en commentaire en haut des deux fichiers) | `confidentialite.html`, `conditions.html` |
 
 ### Réseaux sociaux
-| Emplacement | Fichiers |
-|---|---|
-| URL de la page Facebook « L'École du Commerçant Malien » | pied de page de toutes les pages |
+TikTok est en place (https://www.tiktok.com/@stockam1.0). Facebook est retiré du pied de page pour le moment, à votre demande.
 
-TikTok est en place (https://www.tiktok.com/@stockam1.0). Pour Facebook, faites comme pour TikTok : remplacez le `<span class="social-item">` par un `<a class="social-item" href="URL" target="_blank" rel="noopener">` dans `index.html`, puis lancez `python3 outils/synchroniser.py`. Ajoutez aussi l'adresse dans `sameAs` (JSON-LD, objet `Brand`).
+Pour ajouter Facebook plus tard : dans `index.html`, copiez la ligne TikTok du pied de page (bloc `social`), changez l'adresse, le texte et l'icône (`#facebook`, déjà présente dans `assets/img/icons.svg`), ajoutez l'adresse dans `sameAs` (JSON-LD, objet `Brand`), puis lancez `python3 outils/synchroniser.py`.
 
 ### Offre, paiement et produit
 | Emplacement | Fichiers |
