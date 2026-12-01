@@ -185,7 +185,6 @@ Les emplacements visibles sur le site sont surlignés en jaune (classe `.todo`).
 ### Entreprise et légal
 | Emplacement | Fichiers |
 |---|---|
-| `{{RCCM}}` et `{{NIF}}` de Djam Fini | pied de page de toutes les pages, `a-propos`, `confidentialite`, `conditions` |
 | Date de publication | `confidentialite`, `conditions` |
 | Pays ou région d'hébergement de la base de données | `confidentialite` (section 4) |
 | Durée de conservation des données de mesure d'audience | `confidentialite` (section 5) |
@@ -269,7 +268,7 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 
 ## 7. Avant la mise en ligne
 
-1. Remplir les emplacements de la section 4, ou au minimum RCCM et NIF.
+1. Remplir les emplacements de la section 4. RCCM (ML-BKO-01-2026-A-06086) et NIF (084154766B) sont en place sur toutes les pages et dans le JSON-LD.
 2. Faire relire `confidentialite.html` et `conditions.html` par un juriste. Lui demander s'il faut nommer le prestataire de paiement et l'hébergeur de la base de données dans la Politique de confidentialité (ils y figurent comme « Prestataire de paiement en ligne » et « Hébergeur de la base de données »), et confirmer que vous ne recevez jamais les numéros de carte bancaire.
 3. Vérifier les captures (vrais chiffres, voir la section 3).
 4. Fusionner `refonte-site` dans `main`, puis pousser. Netlify déploiera.
@@ -280,6 +279,6 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 ## 8. Maintenance
 
 - **En-tête, pied de page et `<head>` commun** : modifiez-les dans `index.html` uniquement, puis lancez `python3 outils/synchroniser.py`.
-- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=10` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
+- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=11` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
 - **Numéro WhatsApp** (+223 79 74 08 16, confirmé) : pour le changer, remplacez `22379740816` et `79 74 08 16` dans tous les fichiers HTML et dans le JSON-LD.
 - **Typographie** : les espaces insécables avant `: ? ! ;` sont déjà en place. Respectez-les en ajoutant du texte.

@@ -199,6 +199,7 @@ a.trade small{color:var(--orange-2);font-weight:600}
 .ticks{display:grid;gap:.7rem;margin:1.25rem 0 0;padding:0;list-style:none}
 .ticks li{display:flex;gap:.6rem;align-items:flex-start}
 .ticks .ic{margin-top:.22em;color:var(--green);width:1.1em;height:1.1em}
+.legal-id{white-space:nowrap}
 .tag{display:inline-block;margin-left:.3rem;padding:.05rem .5rem;border-radius:999px;background:rgba(249,115,22,.18);color:var(--orange-2);font-size:.75rem;font-weight:700;vertical-align:.1em;white-space:nowrap}
 @media (min-width:900px){
   .feature{grid-template-columns:1fr 1.2fr;gap:3.5rem}
