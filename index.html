@@ -6,11 +6,12 @@
 <title>STOCKAM — Logiciel de gestion de stock, ventes et caisse au Mali</title>
 <meta name="description" content="Gérez votre stock, vos ventes, votre caisse et votre bénéfice depuis votre téléphone. Conçu au Mali pour les commerçants d'Afrique de l'Ouest. Essai gratuit de 14 jours, paiement par mobile money.">
 <link rel="canonical" href="https://stockam.app/">
+<link rel="preload" as="image" href="/assets/screens/dashboard-desktop.webp" media="(min-width: 900px)" fetchpriority="high">
 <meta name="theme-color" content="#0B1120">
 <!--HEAD-COMMON-->
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=9">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -76,7 +77,6 @@
   "mainEntity": [
     { "@type": "Question", "name": "Pourquoi payer alors qu'un cahier est gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Un cahier ne calcule rien, ne vous prévient pas avant une rupture et peut être perdu, volé ou mouillé. STOCKAM fait les calculs à votre place et garde vos données en ligne. Avec la formule Business, cela revient à moins de 200 F CFA par jour." } },
     { "@type": "Question", "name": "Faut-il acheter un ordinateur ou une caisse enregistreuse ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Un téléphone avec internet suffit. STOCKAM fonctionne aussi sur ordinateur si vous en avez un. Pas besoin de caisse enregistreuse ni d'imprimante pour commencer." } },
-    { "@type": "Question", "name": "Comment installer STOCKAM sur mon téléphone ?", "acceptedAnswer": { "@type": "Answer", "text": "Pas besoin du Play Store. Ouvrez app.stockam.app dans Chrome (Android) ou Safari (iPhone), puis choisissez « Ajouter à l'écran d'accueil ». L'icône STOCKAM apparaît à côté de vos autres applications." } },
     { "@type": "Question", "name": "Et si la connexion internet coupe ?", "acceptedAnswer": { "@type": "Answer", "text": "STOCKAM est pensé pour les réseaux instables. Si la connexion coupe un instant, vos dernières informations restent affichées. {{A_FOURNIR: préciser si l'on peut enregistrer une vente sans réseau}}" } },
     { "@type": "Question", "name": "Je ne suis pas à l'aise avec le téléphone. C'est compliqué ?", "acceptedAnswer": { "@type": "Answer", "text": "Si vous savez utiliser WhatsApp, vous saurez utiliser STOCKAM : peu d'étapes et des mots simples. Et si vous bloquez, écrivez-nous sur WhatsApp : nous vous aidons à démarrer." } },
     { "@type": "Question", "name": "Comment payer l'abonnement ?", "acceptedAnswer": { "@type": "Answer", "text": "Par mobile money, en ligne, via Ligdicash. Pas besoin de carte bancaire. {{A_FOURNIR: opérateurs acceptés}}" } },
@@ -94,7 +94,7 @@
   <nav class="wrap nav" aria-label="Navigation principale">
     <a class="brand" href="/" aria-label="STOCKAM, accueil">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 2.5 22.5h43z" fill="#FB923C"/><path d="M8 22.5h32V40a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#F97316"/><path d="M19.5 30h9v13h-9z" fill="#0B1120"/><rect x="11.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><rect x="30.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><circle cx="40.5" cy="8.5" r="5" fill="#22C55E"/></svg>
-      <span>STOCK<b>AM</b></span>
+      <span translate="no">STOCK<b>AM</b></span>
     </a>
     <ul class="menu" id="menu">
       <li><a href="/#fonctions">Fonctionnalités</a></li>
@@ -135,11 +135,8 @@
       <div class="hero-visual">
         <div class="frame">
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.stockam.app</span></div>
-          <picture>
-            <!-- Sur mobile, ce cadre est masqué : on pointe vers l'image téléphone (déjà téléchargée) pour ne rien charger en plus. -->
-            <source media="(max-width: 899px)" srcset="/assets/screens/dashboard-mobile.webp">
-            <img src="/assets/screens/dashboard-desktop.webp" width="1440" height="758" fetchpriority="high" alt="Tableau de bord STOCKAM sur ordinateur : bouton Nouvelle vente, chiffre d'affaires du jour, solde de caisse et dernières ventes">
-          </picture>
+          <!-- Capture en image de fond : elle n'est téléchargée que sur grand écran (le cadre est masqué sur mobile). -->
+          <div class="frame-shot" role="img" aria-label="Tableau de bord STOCKAM sur ordinateur : bouton Nouvelle vente, chiffre d'affaires du jour, solde de caisse et dernières ventes" style="background-image:url(/assets/screens/dashboard-desktop.webp)"></div>
         </div>
         <div class="phone">
           <img src="/assets/screens/dashboard-mobile.webp" width="500" height="718" fetchpriority="high" alt="Tableau de bord STOCKAM sur téléphone : bouton Nouvelle vente, chiffre d'affaires du jour et solde de caisse">
@@ -157,12 +154,12 @@
         <p class="lede">Avec un carnet et une calculatrice, un commerce perd de l'argent sans savoir où.</p>
       </div>
       <ul class="pain-grid">
-        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#wallet"/></svg></span><p><strong>L'argent ne tombe pas juste le soir</strong>Les ventes de la journée et l'argent de la caisse ne correspondent pas, et personne ne sait pourquoi.</p></li>
-        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#package"/></svg></span><p><strong>De la marchandise disparaît</strong>Vol, perte, casse ou erreur : sans suivi, impossible de savoir ce qui manque, ni depuis quand.</p></li>
-        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#alert"/></svg></span><p><strong>« Il n'y en a plus »</strong>La rupture se voit trop tard, et le client part acheter chez le voisin.</p></li>
-        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg></span><p><strong>Vous vendez, mais combien gagnez-vous ?</strong>Ce que vous encaissez n'est pas votre bénéfice. Sans le prix d'achat et les dépenses, le vrai gain reste inconnu.</p></li>
-        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#book"/></svg></span><p><strong>Le carnet est perdu ou abîmé</strong>Mouillé, déchiré, illisible ou oublié : des mois de ventes disparaissent avec lui.</p></li>
-        <li class="pain pain-answer"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg></span><p><strong>STOCKAM règle ces problèmes</strong>Chaque vente est notée, le stock se met à jour tout seul et le bénéfice se calcule pour vous. <a class="link" href="#fonctions">Voir comment</a></p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#wallet"/></svg></span><p><strong>L'argent ne tombe pas juste le soir</strong><span class="pain-desc">La caisse ne correspond pas aux ventes, et personne ne sait pourquoi.</span></p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#package"/></svg></span><p><strong>De la marchandise disparaît</strong><span class="pain-desc">Vol, perte ou casse : impossible de savoir ce qui manque, ni depuis quand.</span></p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#alert"/></svg></span><p><strong>Rupture au mauvais moment</strong><span class="pain-desc">« Il n'y en a plus » : le client va acheter chez le voisin.</span></p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg></span><p><strong>Combien gagnez-vous vraiment ?</strong><span class="pain-desc">Encaisser n'est pas gagner : sans prix d'achat ni dépenses, le bénéfice reste inconnu.</span></p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#book"/></svg></span><p><strong>Le carnet est perdu ou abîmé</strong><span class="pain-desc">Mouillé, déchiré ou oublié : des mois de ventes disparaissent avec lui.</span></p></li>
+        <li class="pain pain-answer"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg></span><p><strong>STOCKAM règle ces problèmes</strong>Chaque vente est notée, le stock suit tout seul, le bénéfice se calcule pour vous. <a class="link" href="#fonctions">Voir comment</a></p></li>
       </ul>
     </div>
   </section>
@@ -176,12 +173,12 @@
         <p class="lede">Que vous vendiez du riz, du ciment ou des téléphones, STOCKAM s'adapte à vos produits.</p>
       </div>
       <ul class="trades">
-        <li><a class="trade" href="/gestion-stock-boutique-bamako"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#store"/></svg></span><strong>Boutique</strong><small>Alimentation, articles du quotidien</small></a></li>
-        <li><a class="trade" href="/logiciel-gestion-quincaillerie-mali"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#wrench"/></svg></span><strong>Quincaillerie</strong><small>Ciment, fer à béton, outillage</small></a></li>
-        <li><a class="trade" href="/logiciel-supermarche-mali"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#cart"/></svg></span><strong>Supermarché</strong><small>Supérettes et libres-services</small></a></li>
-        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#warehouse"/></svg></span><strong>Dépôt</strong><small>Boissons, gros et demi-gros</small></div></li>
-        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span><strong>Électronique</strong><small>Téléphones, accessoires, électroménager</small></div></li>
-        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#shirt"/></svg></span><strong>Tissus</strong><small>Pagnes, bazin, habillement</small></div></li>
+        <li><a class="trade" href="/gestion-stock-boutique-bamako"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#store"/></svg></span><span class="trade-txt"><strong>Boutique</strong><small>Alimentation, articles du quotidien</small></span></a></li>
+        <li><a class="trade" href="/logiciel-gestion-quincaillerie-mali"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#wrench"/></svg></span><span class="trade-txt"><strong>Quincaillerie</strong><small>Ciment, fer à béton, outillage</small></span></a></li>
+        <li><a class="trade" href="/logiciel-supermarche-mali"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#cart"/></svg></span><span class="trade-txt"><strong>Supermarché</strong><small>Supérettes et libres-services</small></span></a></li>
+        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#warehouse"/></svg></span><span class="trade-txt"><strong>Dépôt</strong><small>Boissons, gros et demi-gros</small></span></div></li>
+        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span><span class="trade-txt"><strong>Électronique</strong><small>Téléphones, accessoires, électroménager</small></span></div></li>
+        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#shirt"/></svg></span><span class="trade-txt"><strong>Tissus</strong><small>Pagnes, bazin, habillement</small></span></div></li>
       </ul>
     </div>
   </section>
@@ -194,12 +191,12 @@
         <h2 id="titre-fonctions">Ce que STOCKAM fait pour vous</h2>
       </div>
       <ul class="benefits">
-        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg></span><h3>Vendez en quelques secondes</h3><p>Choisissez le produit, la quantité, validez. Le stock et la caisse se mettent à jour au même moment.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg></span><h3>Vendez en quelques secondes</h3><p>Un toucher sur le produit, et la vente est notée. Le stock et la caisse suivent tout seuls.</p></li>
         <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#bell"/></svg></span><h3>Ne tombez plus en rupture</h3><p>STOCKAM vous prévient dès qu'un produit passe sous le seuil que vous avez choisi.</p></li>
         <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#trend"/></svg></span><h3>Connaissez votre vrai bénéfice</h3><p>Ventes, coût de la marchandise et dépenses : vous voyez ce que vous gagnez vraiment.</p></li>
-        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#book-open"/></svg></span><h3>Une caisse toujours juste</h3><p>Chaque entrée et chaque sortie d'argent est notée dans le livre journal. Le solde est calculé pour vous.</p></li>
-        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#receipt"/></svg></span><h3>Sachez qui vous doit de l'argent</h3><p>Suivez les ventes pas encore payées et ce que vous devez à vos fournisseurs.</p></li>
-        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#users"/></svg></span><h3>Travaillez à plusieurs</h3><p>Chaque vendeur a son propre accès, et le livre journal indique qui a enregistré quoi. Jusqu'à 3 personnes avec Business, sans limite avec Pro.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#book-open"/></svg></span><h3>Une caisse toujours juste</h3><p>Chaque entrée et chaque sortie d'argent est notée. Le solde est calculé pour vous.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#receipt"/></svg></span><h3>Sachez qui vous doit de l'argent</h3><p>Ventes à crédit, paiements partiels, dettes fournisseurs : tout reste visible.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#users"/></svg></span><h3>Travaillez à plusieurs</h3><p>Chaque vendeur a son accès, et le journal indique qui a enregistré quoi. 3 personnes avec Business, sans limite avec Pro.</p></li>
       </ul>
     </div>
   </section>
@@ -336,34 +333,20 @@
         <p class="lede">Pas besoin d'informaticien : vous pouvez commencer aujourd'hui.</p>
       </div>
       <ol class="steps">
-        <li class="step"><span class="step-num" aria-hidden="true">1</span><h3>Créez votre compte</h3><p>Ouvrez app.stockam.app sur votre téléphone et inscrivez votre commerce. Vos 14 jours gratuits commencent tout de suite.</p></li>
-        <li class="step"><span class="step-num" aria-hidden="true">2</span><h3>Ajoutez vos produits</h3><p>Pour chaque produit : le nom, le prix d'achat, le prix de vente et la quantité en stock. Commencez par ceux que vous vendez le plus.</p></li>
-        <li class="step"><span class="step-num" aria-hidden="true">3</span><h3>Vendez</h3><p>Enregistrez chaque vente au moment où elle se fait. Le stock, la caisse et le bénéfice se calculent tout seuls.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">1</span><h3>Créez votre compte</h3><p>Ouvrez app.stockam.app et inscrivez votre commerce. Vos 14 jours gratuits commencent tout de suite.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">2</span><h3>Ajoutez vos produits</h3><p>Le nom, le prix d'achat, le prix de vente et la quantité. Commencez par ceux que vous vendez le plus.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">3</span><h3>Vendez</h3><p>Notez chaque vente au moment où elle se fait. Le stock, la caisse et le bénéfice se calculent tout seuls.</p></li>
       </ol>
       <div class="install" id="installer">
+        <span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span>
         <div>
-          <span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span>
-          <h3 style="margin-top:.9rem">Installez STOCKAM sur votre téléphone</h3>
-          <p>Il s'installe comme une application, sans passer par le Play Store, et s'ouvre d'un geste depuis l'écran d'accueil.</p>
-        </div>
-        <div>
-          <h3>Sur Android</h3>
-          <ol>
-            <li>Ouvrez app.stockam.app dans Chrome</li>
-            <li>Touchez le menu ⋮ en haut à droite</li>
-            <li>Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil »</li>
-          </ol>
-        </div>
-        <div>
-          <h3>Sur iPhone</h3>
-          <ol>
-            <li>Ouvrez app.stockam.app dans Safari</li>
-            <li>Touchez le bouton Partager</li>
-            <li>Choisissez « Sur l'écran d'accueil »</li>
-          </ol>
+          <h3>Installez STOCKAM sur votre téléphone</h3>
+          <p>Comme une application, sans passer par le Play Store :</p>
+          <p><strong>Android :</strong> dans Chrome, menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+          <p><strong>iPhone :</strong> dans Safari, bouton Partager puis « Sur l'écran d'accueil ».</p>
         </div>
       </div>
-      <p class="center" style="margin:2rem 0 0"><a class="btn btn-primary" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="etapes">Créer mon compte gratuitement</a></p>
+      <p class="center only-wide" style="margin:2rem 0 0"><a class="btn btn-primary" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="etapes">Créer mon compte gratuitement</a></p>
     </div>
   </section>
 
@@ -395,7 +378,6 @@
             <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Livre journal (caisse)</li>
             <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Clients et fournisseurs</li>
             <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Statistiques et bénéfices</li>
-            <li class="off"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#x"/></svg><span><span class="sr-only">Non inclus : </span>Export PDF (reçus, livre journal)</span></li>
           </ul>
           <a class="btn btn-primary btn-block" href="https://app.stockam.app/?plan=business" data-track="choisir_plan" data-plan="business" data-place="tarifs">Choisir Business</a>
         </article>
@@ -404,13 +386,9 @@
           <p class="plan-desc">Pour les équipes : utilisateurs illimités et documents PDF.</p>
           <p class="price"><span class="amount" data-monthly="11 900" data-annual="119 000">11 900</span> <span class="unit" data-monthly="F CFA / mois" data-annual="F CFA / an">F CFA / mois</span></p>
           <p class="price-note" data-monthly="Soit moins de 400 F CFA par jour." data-annual="Soit 9 917 F CFA par mois. Vous économisez 23 800 F CFA.">Soit moins de 400 F CFA par jour.</p>
+          <p class="feats-intro">Tout ce qu'il y a dans Business, plus :</p>
           <ul class="feats">
-            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Produits illimités</li>
             <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Utilisateurs illimités</li>
-            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Ventes et stock</li>
-            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Livre journal (caisse)</li>
-            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Clients et fournisseurs</li>
-            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Statistiques et bénéfices</li>
             <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Export PDF (reçus, livre journal)</li>
             <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Support prioritaire</li>
           </ul>
@@ -435,14 +413,14 @@
         <p class="lede">Vos chiffres sont précieux. Voici comment nous les protégeons.</p>
       </div>
       <ul class="trust-grid">
-        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#cloud"/></svg></span><div><h3>Hébergées en ligne</h3><p>Vos données sont stockées chez Supabase, un hébergeur spécialisé, et pas seulement dans votre téléphone.</p></div></li>
-        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#grid"/></svg></span><div><h3>Chaque commerce est séparé</h3><p>Aucun autre commerçant ne peut voir vos produits, vos ventes ou votre caisse.</p></div></li>
-        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#lock"/></svg></span><div><h3>Connexion protégée</h3><p>Les échanges sont chiffrés (HTTPS) et votre mot de passe aussi : même notre équipe ne peut pas le lire.</p></div></li>
-        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span><div><h3>Téléphone perdu ou changé ?</h3><p>Reconnectez-vous sur un autre appareil : vous retrouvez tout.</p></div></li>
-        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#file"/></svg></span><div><h3>Vos données vous appartiennent</h3><p>Demandez à tout moment une copie de vos données ou la suppression de votre compte.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#cloud"/></svg></span><div><h3>Hébergées en ligne</h3><p>Chez Supabase, un hébergeur spécialisé, et pas seulement dans votre téléphone.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#grid"/></svg></span><div><h3>Chaque commerce est séparé</h3><p>Aucun autre commerçant ne peut voir vos chiffres.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#lock"/></svg></span><div><h3>Connexion protégée</h3><p>Échanges chiffrés (HTTPS) et mot de passe chiffré, illisible même pour notre équipe.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span><div><h3>Téléphone perdu ou changé ?</h3><p>Reconnectez-vous sur un autre appareil : tout est là.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#file"/></svg></span><div><h3>Vos données vous appartiennent</h3><p>Copie ou suppression de vos données sur simple demande.</p></div></li>
         <!-- {{A_FOURNIR: sauvegardes automatiques — n'ajouter une carte « Sauvegardes » que si leur existence et leur fréquence sont confirmées}} -->
-        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#shield"/></svg></span><div><h3>Tout est expliqué</h3><p>Quelles données, pourquoi, combien de temps : lisez notre <a class="link" href="/confidentialite">politique de confidentialité</a>.</p></div></li>
       </ul>
+      <p class="muted" style="margin:1.5rem 0 0">Quelles données, pourquoi, combien de temps : lisez notre <a class="link" href="/confidentialite">politique de confidentialité</a>.</p>
     </div>
   </section>
 
@@ -471,24 +449,12 @@
 
   <!-- 13. Qui sommes-nous -->
   <section class="section section-light" id="qui" aria-labelledby="titre-qui">
-    <div class="wrap about">
-      <div>
-        <span class="kicker">Qui sommes-nous</span>
-        <h2 id="titre-qui">Conçu au Mali, par Djam Fini</h2>
-        <p>STOCKAM est édité par Djam Fini, éditeur de logiciels malien basé à Bamako, avec une équipe produit à Kadiolo.</p>
-        <p>Nous l'avons conçu en observant de près comment les commerçants maliens gèrent leur stock et calculent leur bénéfice : le carnet de ventes, la calculatrice, le compte de la caisse le soir. STOCKAM n'est pas un logiciel étranger adapté après coup. Il a été pensé dès le départ pour un commerce d'ici : en francs CFA, sur téléphone, avec une connexion qui coupe parfois.</p>
-        <p><a class="link" href="/a-propos">En savoir plus sur Djam Fini</a></p>
-      </div>
-      <div class="about-card">
-        <h3>Djam Fini en bref</h3>
-        <dl class="facts">
-          <div><dt>Éditeur</dt><dd>Djam Fini, entreprise individuelle</dd></div>
-          <div><dt>Siège</dt><dd>Bamako, Mali</dd></div>
-          <div><dt>Équipe produit</dt><dd>Kadiolo, Mali</dd></div>
-          <div><dt>Activité</dt><dd>Fourniture de services numériques</dd></div>
-          <div><dt>Contact</dt><dd><a class="link" href="mailto:djamfini@gmail.com">djamfini@gmail.com</a></dd></div>
-        </dl>
-      </div>
+    <div class="wrap about-short">
+      <span class="kicker">Qui sommes-nous</span>
+      <h2 id="titre-qui">Conçu au Mali, par Djam Fini</h2>
+      <p>STOCKAM est édité par Djam Fini, éditeur de logiciels malien basé à Bamako, avec une équipe produit à Kadiolo. Nous l'avons conçu en observant comment les commerçants maliens gèrent leur stock et calculent leur bénéfice : le carnet, la calculatrice, le compte de la caisse le soir.</p>
+      <p>Ce n'est pas un logiciel étranger adapté après coup : il est pensé dès le départ pour un commerce d'ici, en francs CFA, sur téléphone, avec une connexion qui coupe parfois.</p>
+      <p><a class="link" href="/a-propos">En savoir plus sur Djam Fini</a></p>
     </div>
   </section>
 
@@ -502,7 +468,6 @@
       <div class="faq">
         <details><summary>Pourquoi payer alors qu'un cahier est gratuit ?</summary><div class="answer"><p>Un cahier ne calcule rien, ne vous prévient pas avant une rupture et peut être perdu, volé ou mouillé. STOCKAM fait les calculs à votre place et garde vos données en ligne. Avec la formule Business, cela revient à moins de 200 F CFA par jour.</p></div></details>
         <details><summary>Faut-il acheter un ordinateur ou une caisse enregistreuse ?</summary><div class="answer"><p>Non. Un téléphone avec internet suffit. STOCKAM fonctionne aussi sur ordinateur si vous en avez un. Pas besoin de caisse enregistreuse ni d'imprimante pour commencer.</p></div></details>
-        <details><summary>Comment installer STOCKAM sur mon téléphone ?</summary><div class="answer"><p>Pas besoin du Play Store. Ouvrez app.stockam.app dans Chrome (Android) ou Safari (iPhone), puis choisissez « Ajouter à l'écran d'accueil ». L'icône STOCKAM apparaît à côté de vos autres applications. <a class="link" href="#installer">Voir les étapes</a></p></div></details>
         <details><summary>Et si la connexion internet coupe ?</summary><div class="answer"><p>STOCKAM est pensé pour les réseaux instables. Si la connexion coupe un instant, vos dernières informations restent affichées. <span class="todo">{{A_FOURNIR: préciser si l'on peut enregistrer une vente sans réseau}}</span></p></div></details>
         <details><summary>Je ne suis pas à l'aise avec le téléphone. C'est compliqué ?</summary><div class="answer"><p>Si vous savez utiliser WhatsApp, vous saurez utiliser STOCKAM : peu d'étapes et des mots simples. Et si vous bloquez, <a class="link" href="https://wa.me/22379740816?text=Bonjour%2C%20j'ai%20besoin%20d'aide%20pour%20d%C3%A9marrer%20avec%20STOCKAM." target="_blank" rel="noopener" data-track="whatsapp" data-place="faq">écrivez-nous sur WhatsApp</a> : nous vous aidons à démarrer.</p></div></details>
         <details><summary>Comment payer l'abonnement ?</summary><div class="answer"><p>Par mobile money, en ligne, via Ligdicash. Pas besoin de carte bancaire. <span class="todo">{{A_FOURNIR: opérateurs acceptés}}</span></p></div></details>
@@ -534,7 +499,7 @@
       <div class="foot-brand">
         <a class="brand" href="/" aria-label="STOCKAM, accueil">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 2.5 22.5h43z" fill="#FB923C"/><path d="M8 22.5h32V40a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#F97316"/><path d="M19.5 30h9v13h-9z" fill="#0B1120"/><rect x="11.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><rect x="30.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><circle cx="40.5" cy="8.5" r="5" fill="#22C55E"/></svg>
-          <span>STOCK<b>AM</b></span>
+          <span translate="no">STOCK<b>AM</b></span>
         </a>
         <p>Gestion de stock, de ventes, de caisse et de livre journal pour les commerçants d'Afrique de l'Ouest. Conçu au Mali.</p>
         <ul class="social" aria-label="Réseaux sociaux">
