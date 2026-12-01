@@ -406,3 +406,17 @@ a.trade small{color:var(--orange-2);font-weight:600}
 .tips strong{display:block;margin-bottom:.2rem;color:var(--text)}
 .err{padding:5rem 0;text-align:center}
 .err .big{margin:0;color:var(--orange);font:700 clamp(4rem,3rem + 6vw,7rem)/1 var(--font-d)}
+
+/* ---------- Suivre sur TikTok ---------- */
+.follow{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;margin-top:1.75rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2)}
+.follow img{display:block;width:56px;height:56px}
+.follow h2,.follow h3{margin:0 0 .2rem;font-size:1.1rem}
+.follow p{margin:0;color:var(--muted)}
+.follow .btn{grid-column:1/-1}
+.btn-tiktok{background:#fff;color:#000}
+.btn-tiktok:hover{background:#E5E7EB}
+.section-light .follow{border-color:var(--paper-line);background:#fff}
+.section-light .follow p{color:var(--brown-2)}
+.section-light .btn-tiktok{background:#000;color:#fff}
+.section-light .btn-tiktok:hover{background:#1F2937}
+@media (min-width:640px){.follow{grid-template-columns:auto 1fr auto}.follow .btn{grid-column:auto}}

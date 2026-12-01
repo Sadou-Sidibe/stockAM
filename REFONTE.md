@@ -86,7 +86,7 @@ L'export PDF porte partout la mention **« Formule Pro »**. L'ancienne mention 
 - GA4, pixel Meta et pixel TikTok **désactivés par défaut** (identifiants vides dans `assets/js/site.js`). Une fois les identifiants renseignés :
   - un **bandeau de consentement** apparaît ;
   - les outils ne se chargent qu'après « Accepter », et en différé ;
-  - événements suivis : `essai_gratuit`, `choisir_plan` (avec le plan), `whatsapp` et `video_demo`.
+  - événements suivis : `essai_gratuit`, `choisir_plan` (avec le plan), `whatsapp`, `video_demo` et `suivre_tiktok`.
 
   Votre page Confidentialité promettait « aucun traceur marketing ». Elle est mise à jour en conséquence.
 
@@ -196,7 +196,7 @@ Les emplacements visibles sur le site sont surlignés en jaune (classe `.todo`).
 | **Relecture par un juriste** (bandeau « BROUILLON » en commentaire en haut des deux fichiers) | `confidentialite.html`, `conditions.html` |
 
 ### Réseaux sociaux
-TikTok est en place (https://www.tiktok.com/@stockam1.0). Facebook est retiré du pied de page pour le moment, à votre demande.
+TikTok est en place (https://www.tiktok.com/@stockam1.0), avec le logo en couleurs (`assets/img/tiktok.svg`) et l'invitation « Suivez-nous sur TikTok : nous y partageons régulièrement du contenu utile pour les commerçants » : bloc dans « Qui sommes-nous » (accueil), sur la page Contact et dans le pied de page. Facebook est retiré du pied de page pour le moment, à votre demande.
 
 Pour ajouter Facebook plus tard : dans `index.html`, copiez la ligne TikTok du pied de page (bloc `social`), changez l'adresse, le texte et l'icône (`#facebook`, déjà présente dans `assets/img/icons.svg`), ajoutez l'adresse dans `sameAs` (JSON-LD, objet `Brand`), puis lancez `python3 outils/synchroniser.py`.
 
@@ -276,6 +276,6 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 ## 8. Maintenance
 
 - **En-tête, pied de page et `<head>` commun** : modifiez-les dans `index.html` uniquement, puis lancez `python3 outils/synchroniser.py`.
-- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=11` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
+- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=12` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
 - **Numéro WhatsApp** (+223 79 74 08 16, confirmé) : pour le changer, remplacez `22379740816` et `79 74 08 16` dans tous les fichiers HTML et dans le JSON-LD.
 - **Typographie** : les espaces insécables avant `: ? ! ;` sont déjà en place. Respectez-les en ajoutant du texte.
