@@ -19,13 +19,14 @@ Rien n'a été déployé ni poussé. La branche part de `origin/main` (commit `f
 8. **Tarifs** :
    - économie annuelle en F CFA et coût par jour ;
    - boutons `?plan=business` et `?plan=pro` ;
+   - liste complète des fonctions dans chaque carte, sans renvoi « Tout ce qu'il y a dans Business » (les 3 fonctions propres à Pro sont en gras) ;
    - badge « 2 mois offerts » lisible en mode Annuel ;
    - ligne de rassurance (Orange Money, Moov Money, Wave ou carte bancaire ; sans engagement ; aide à la mise en route) ;
    - phrase « Plusieurs boutiques ? » qui renvoie vers WhatsApp.
 9. **Vos données sont en sécurité** : uniquement des affirmations tirées de votre page Confidentialité.
 10. **Témoignages** : composant prêt (photo de la boutique, résultat chiffré, nom du commerce, ville), **masqué** tant qu'il n'y a pas de vrais avis. Les 3 faux témoignages sont supprimés.
-11. **Qui sommes-nous — Djam Fini** : conçu au Mali, à partir de l'observation des commerçants.
-12. **FAQ** accessible (`<details>`), réponses corrigées.
+11. **Qui sommes-nous — Djam Fini** : un logiciel pensé à partir de l'observation des commerçants.
+12. **FAQ** accessible (`<details>`, 7 questions), réponses corrigées.
 13. **Appel final**, puis pied de page légal complet.
 
 Sur toutes les pages :
@@ -43,7 +44,8 @@ Chaque page métier contient les difficultés propres au métier, ce que STOCKAM
 
 ### Vocabulaire
 - « Application PWA » devient « S'installe sur votre téléphone comme une application ».
-- « Sans carte bancaire » devient « Payez par Orange Money, Moov Money, Wave ou carte bancaire ». Le prestataire de paiement n'est nommé nulle part sur le site, à votre demande.
+- « Sans carte bancaire » devient « Payez par Orange Money, Moov Money, Wave ou carte bancaire ».
+- À votre demande, le site ne nomme ni le prestataire de paiement, ni l'hébergeur de la base de données, ni la ville de l'équipe produit. La mention « Conçu au Mali » est retirée : le site dit « pensé pour les commerçants d'Afrique de l'Ouest ».
 - « Moins qu'un plein de crédit » devient « moins de 200 F CFA par jour ».
 
 ### Exactitude des affirmations
@@ -185,7 +187,7 @@ Les emplacements visibles sur le site sont surlignés en jaune (classe `.todo`).
 |---|---|
 | `{{RCCM}}` et `{{NIF}}` de Djam Fini | pied de page de toutes les pages, `a-propos`, `confidentialite`, `conditions` |
 | Date de publication | `confidentialite`, `conditions` |
-| Pays ou région d'hébergement de la base Supabase | `confidentialite` (section 4) |
+| Pays ou région d'hébergement de la base de données | `confidentialite` (section 4) |
 | Durée de conservation des données de mesure d'audience | `confidentialite` (section 5) |
 | Paiements manuels Wave / Orange Money : existent-ils encore ? Sinon, supprimer la ligne | `confidentialite` (section 4) |
 | Fin de l'essai : que se passe-t-il, et sur quelle formule porte l'essai ? | `conditions` (section 5) |
@@ -224,7 +226,6 @@ Pour chacun : remplacez le `<span class="social-item">` par un `<a href="URL" re
 Après modification de `site.js`, passez de `?v=1` à `?v=2` dans `index.html`, puis synchronisez.
 
 ### Valeurs provisoires à confirmer (déjà en place)
-- **Numéro WhatsApp : +223 79 74 08 16**, repris de votre page Confidentialité actuelle. Pour le changer, remplacez `22379740816` et `79 74 08 16` dans tous les fichiers HTML et dans le JSON-LD.
 - **Adresse d'inscription** : `https://app.stockam.app/?plan=business` et `?plan=pro`. Elles répondent, mais je ne sais pas si l'application lit le paramètre `plan`.
 - Badge **« Recommandé »** sur Business, à la place de « Le plus populaire », qu'aucun chiffre ne permet d'affirmer.
 - Affirmations reprises de l'ancien site, non vérifiables dans les captures :
@@ -268,8 +269,8 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 
 ## 7. Avant la mise en ligne
 
-1. Remplir les emplacements de la section 4, ou au minimum RCCM, NIF et le numéro WhatsApp.
-2. Faire relire `confidentialite.html` et `conditions.html` par un juriste. Lui demander s'il faut nommer le prestataire de paiement dans la Politique de confidentialité (il y figure comme « Prestataire de paiement en ligne »), et confirmer que vous ne recevez jamais les numéros de carte bancaire.
+1. Remplir les emplacements de la section 4, ou au minimum RCCM et NIF.
+2. Faire relire `confidentialite.html` et `conditions.html` par un juriste. Lui demander s'il faut nommer le prestataire de paiement et l'hébergeur de la base de données dans la Politique de confidentialité (ils y figurent comme « Prestataire de paiement en ligne » et « Hébergeur de la base de données »), et confirmer que vous ne recevez jamais les numéros de carte bancaire.
 3. Vérifier les captures (vrais chiffres, voir la section 3).
 4. Fusionner `refonte-site` dans `main`, puis pousser. Netlify déploiera.
 5. Relancer Lighthouse sur https://stockam.app (mobile).
@@ -279,5 +280,6 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 ## 8. Maintenance
 
 - **En-tête, pied de page et `<head>` commun** : modifiez-les dans `index.html` uniquement, puis lancez `python3 outils/synchroniser.py`.
-- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=9` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
+- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=10` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
+- **Numéro WhatsApp** (+223 79 74 08 16, confirmé) : pour le changer, remplacez `22379740816` et `79 74 08 16` dans tous les fichiers HTML et dans le JSON-LD.
 - **Typographie** : les espaces insécables avant `: ? ! ;` sont déjà en place. Respectez-les en ajoutant du texte.
