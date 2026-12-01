@@ -1,0 +1,32 @@
+# Site vitrine STOCKAM — configuration Netlify
+# Site 100 % statique : aucune étape de construction.
+
+[build]
+  publish = "."
+
+# Fichiers du dossier /assets : cache d'un an.
+# Après modification d'un fichier CSS ou JS, incrémentez le ?v= dans les pages HTML.
+# Pour remplacer une image, donnez-lui un nouveau nom (ex. dashboard-desktop-2.webp).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon.*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# En-têtes de sécurité pour toutes les pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
