@@ -1,72 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then((registrations) => {
-      registrations.forEach((registration) => registration.unregister());
-    });
-  }
-  if ('caches' in window) {
-    caches.keys().then((names) => {
-      names.forEach((name) => caches.delete(name));
-    });
-  }
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STOCKAM — Logiciel de gestion de stock, ventes et caisse pour commerces en Afrique de l'Ouest</title>
-<meta name="description" content="STOCKAM est l'application de gestion de stock, de ventes et de comptabilité pour les commerces en Afrique de l'Ouest. Installable comme une app sur téléphone, sans matériel de caisse. Essai gratuit de 14 jours dès 5 900 F CFA/mois.">
-<meta name="keywords" content="gestion de stock, logiciel de caisse, gestion commerce Afrique de l'Ouest, application PWA commerce, comptabilité PME, livre journal, gestion de boutique, logiciel gestion commerciale Mali Sénégal Côte d'Ivoire">
-<meta name="robots" content="index, follow">
-<meta name="author" content="STOCKAM">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOCKAM — Logiciel de gestion de stock, ventes et caisse au Mali</title>
+<meta name="description" content="Gérez votre stock, vos ventes, votre caisse et votre bénéfice depuis votre téléphone. Conçu au Mali pour les commerçants d'Afrique de l'Ouest. Essai gratuit de 14 jours, paiement par mobile money.">
 <link rel="canonical" href="https://stockam.app/">
-
+<meta name="theme-color" content="#0B1120">
+<!--HEAD-COMMON-->
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<script src="/assets/js/site.js?v=1" defer></script>
+<!--/HEAD-COMMON-->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="STOCKAM">
 <meta property="og:url" content="https://stockam.app/">
-<meta property="og:title" content="STOCKAM — Gérez stock, ventes et caisse depuis votre téléphone">
-<meta property="og:description" content="L'application de gestion de stock et de caisse pensée pour les commerces d'Afrique de l'Ouest. Installable comme une app, sans matériel de caisse. Essai gratuit 14 jours.">
-<meta property="og:image" content="https://stockam.app/assets/og-image.png">
+<meta property="og:title" content="STOCKAM — Votre stock, vos ventes et votre bénéfice sur votre téléphone">
+<meta property="og:description" content="Logiciel de gestion de stock, de ventes et de caisse conçu au Mali pour les commerçants d'Afrique de l'Ouest. Essai gratuit de 14 jours.">
+<meta property="og:image" content="https://stockam.app/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
+<meta property="og:image:alt" content="STOCKAM, gestion de stock, de ventes et de caisse sur téléphone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="STOCKAM — Gérez stock, ventes et caisse depuis votre téléphone">
-<meta name="twitter:description" content="L'application de gestion de stock et de caisse pour les commerces d'Afrique de l'Ouest. Installable comme une app. Essai gratuit 14 jours.">
-<meta name="twitter:image" content="https://stockam.app/assets/og-image.png">
-
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B1120">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "STOCKAM",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, Android, iOS (PWA)",
-  "description": "Application de gestion de stock, de ventes, de caisse et de comptabilité pour les commerces en Afrique de l'Ouest, installable comme une Progressive Web App.",
-  "url": "https://app.stockam.app/",
-  "offers": [
-    { "@type": "Offer", "name": "Business", "price": "5900", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Produits illimités, jusqu'à 3 utilisateurs, ventes, stock, journal comptable, clients et fournisseurs, statistiques et bénéfices." },
-    { "@type": "Offer", "name": "Pro", "price": "11900", "priceCurrency": "XOF", "priceValidUntil": "2027-12-31", "description": "Tout le plan Business, utilisateurs illimités, export PDF, support prioritaire." }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stockam.app/#djam-fini",
+      "name": "Djam Fini",
+      "url": "https://djamfini.netlify.app",
+      "email": "djamfini@gmail.com",
+      "description": "Éditeur de logiciels malien, éditeur de STOCKAM.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bamako", "addressCountry": "ML" },
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "telephone": "+223 79 74 08 16", "email": "djamfini@gmail.com", "availableLanguage": "fr" },
+      "brand": { "@type": "Brand", "name": "STOCKAM" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stockam.app/#site",
+      "url": "https://stockam.app/",
+      "name": "STOCKAM",
+      "inLanguage": "fr",
+      "publisher": { "@id": "https://stockam.app/#djam-fini" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "STOCKAM",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://app.stockam.app/",
+      "description": "Logiciel de gestion de stock, de ventes, de caisse et de livre journal pour les commerçants d'Afrique de l'Ouest, utilisable dans le navigateur et installable sur téléphone.",
+      "publisher": { "@id": "https://stockam.app/#djam-fini" },
+      "offers": [
+        { "@type": "Offer", "name": "Business (mensuel)", "price": "5900", "priceCurrency": "XOF", "description": "Produits illimités, jusqu'à 3 utilisateurs, ventes, stock, livre journal, clients et fournisseurs, statistiques et bénéfices. 14 jours gratuits." },
+        { "@type": "Offer", "name": "Business (annuel)", "price": "59000", "priceCurrency": "XOF", "description": "Formule Business payée à l'année : 2 mois offerts." },
+        { "@type": "Offer", "name": "Pro (mensuel)", "price": "11900", "priceCurrency": "XOF", "description": "Tout Business, utilisateurs illimités, export PDF et support prioritaire. 14 jours gratuits." },
+        { "@type": "Offer", "name": "Pro (annuel)", "price": "119000", "priceCurrency": "XOF", "description": "Formule Pro payée à l'année : 2 mois offerts." }
+      ]
+    }
   ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "STOCKAM",
-  "url": "https://stockam.app/",
-  "logo": "https://stockam.app/assets/icon-512.png",
-  "areaServed": "Afrique de l'Ouest francophone"
 }
 </script>
 <script type="application/ld+json">
@@ -74,845 +74,522 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question","name": "Pourquoi payer STOCKAM alors qu'un cahier est gratuit ?","acceptedAnswer": {"@type": "Answer","text": "Un cahier ne calcule rien et ne vous alerte pas avant une rupture de stock, et il peut être perdu, volé ou endommagé. STOCKAM fait ces calculs à votre place et garde vos données en sécurité, pour un coût inférieur à un plein de crédit téléphonique par mois."}},
-    {"@type": "Question","name": "Dois-je installer un logiciel ou acheter du matériel de caisse ?","acceptedAnswer": {"@type": "Answer","text": "Non. STOCKAM fonctionne dans votre navigateur et s'installe comme une application en un geste, sur téléphone comme sur ordinateur. Aucune caisse enregistreuse ni imprimante n'est nécessaire pour démarrer."}},
-    {"@type": "Question","name": "Que se passe-t-il si je perds mon téléphone ou que j'en change ?","acceptedAnswer": {"@type": "Answer","text": "Vos données sont enregistrées en ligne, pas sur l'appareil. Il suffit de vous reconnecter avec votre compte depuis un nouvel appareil pour retrouver l'intégralité de vos produits, ventes et écritures comptables."}},
-    {"@type": "Question","name": "STOCKAM fonctionne-t-il sans internet en permanence ?","acceptedAnswer": {"@type": "Answer","text": "STOCKAM est pensé pour les réseaux instables d'Afrique de l'Ouest. Vos dernières données restent consultables hors connexion, et tout se resynchronise automatiquement dès que le réseau revient."}},
-    {"@type": "Question","name": "Je ne suis pas à l'aise avec la technologie, est-ce compliqué ?","acceptedAnswer": {"@type": "Answer","text": "Non. L'interface a été conçue pour des commerçants sans formation informatique, avec peu d'étapes et un vocabulaire simple pour enregistrer une vente en quelques secondes."}},
-    {"@type": "Question","name": "Le module comptable remplace-t-il un vrai comptable ?","acceptedAnswer": {"@type": "Answer","text": "Il tient votre livre journal au jour le jour et l'exporte en PDF, ce qui facilite le travail avec un comptable, sans le remplacer sur les questions fiscales et juridiques."}},
-    {"@type": "Question","name": "Puis-je changer de plan, arrêter, et mes données sont-elles en sécurité ?","acceptedAnswer": {"@type": "Answer","text": "Oui, à tout moment depuis votre profil, sans engagement. Chaque commerce dispose de son propre espace sécurisé, strictement séparé de celui des autres utilisateurs de STOCKAM."}}
+    { "@type": "Question", "name": "Pourquoi payer alors qu'un cahier est gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Un cahier ne calcule rien, ne vous prévient pas avant une rupture et peut être perdu, volé ou mouillé. STOCKAM fait les calculs à votre place et garde vos données en ligne. Avec la formule Business, cela revient à moins de 200 F CFA par jour." } },
+    { "@type": "Question", "name": "Faut-il acheter un ordinateur ou une caisse enregistreuse ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Un téléphone avec internet suffit. STOCKAM fonctionne aussi sur ordinateur si vous en avez un. Pas besoin de caisse enregistreuse ni d'imprimante pour commencer." } },
+    { "@type": "Question", "name": "Comment installer STOCKAM sur mon téléphone ?", "acceptedAnswer": { "@type": "Answer", "text": "Pas besoin du Play Store. Ouvrez app.stockam.app dans Chrome (Android) ou Safari (iPhone), puis choisissez « Ajouter à l'écran d'accueil ». L'icône STOCKAM apparaît à côté de vos autres applications." } },
+    { "@type": "Question", "name": "Et si la connexion internet coupe ?", "acceptedAnswer": { "@type": "Answer", "text": "STOCKAM est pensé pour les réseaux instables. Si la connexion coupe un instant, vos dernières informations restent affichées. {{A_FOURNIR: préciser si l'on peut enregistrer une vente sans réseau}}" } },
+    { "@type": "Question", "name": "Je ne suis pas à l'aise avec le téléphone. C'est compliqué ?", "acceptedAnswer": { "@type": "Answer", "text": "Si vous savez utiliser WhatsApp, vous saurez utiliser STOCKAM : peu d'étapes et des mots simples. Et si vous bloquez, écrivez-nous sur WhatsApp : nous vous aidons à démarrer." } },
+    { "@type": "Question", "name": "Comment payer l'abonnement ?", "acceptedAnswer": { "@type": "Answer", "text": "Par mobile money, en ligne, via Ligdicash. Pas besoin de carte bancaire. {{A_FOURNIR: opérateurs acceptés}}" } },
+    { "@type": "Question", "name": "Que se passe-t-il si je perds mon téléphone ?", "acceptedAnswer": { "@type": "Answer", "text": "Vos données sont enregistrées en ligne, pas dans le téléphone. Reconnectez-vous avec votre compte depuis un autre téléphone ou un ordinateur : vous retrouvez vos produits, vos ventes et votre livre journal." } },
+    { "@type": "Question", "name": "Puis-je changer de formule ou arrêter ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, à tout moment depuis votre profil, sans engagement ni pénalité. Vos données restent intactes quand vous changez de formule." } },
+    { "@type": "Question", "name": "Le livre journal remplace-t-il un comptable ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Il note chaque entrée et chaque sortie d'argent au jour le jour, ce qui facilite beaucoup le travail avec un comptable. Avec la formule Pro, vous pouvez l'exporter en PDF. Pour les questions fiscales et juridiques, un comptable reste nécessaire." } }
   ]
 }
 </script>
-
-<style>
-  :root{
-    --ink:#0B1120; --ink-soft:#111a2e; --paper:#FAF6EC;
-    --orange:#F97316; --orange-deep:#c2570a; --green:#16A34A; --green-soft:#bff0d1;
-    --slate:#93A1B8; --slate-dark:#5b6b85; --white:#ffffff; --max:1180px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0; background:var(--ink); color:var(--white); font-family:'Inter', sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
-  body.no-scroll{overflow:hidden;}
-  h1,h2,h3,.font-display{font-family:'Space Grotesk', sans-serif;}
-  .mono{font-family:'IBM Plex Mono', monospace;}
-  a{color:inherit;}
-  img{max-width:100%; display:block; height:auto; object-fit:contain;}
-  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
-  .browser-frame img.shot,
-  .hero-phone img,
-  .phone-shell img{width:100%; height:auto; object-fit:contain;}
-  .browser-frame img.shot{aspect-ratio:auto;}
-  .hero-phone img,
-  .phone-shell img{aspect-ratio:auto;}
-
-  @media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}}
-
-  header{position:sticky; top:0; z-index:50; background:rgba(11,17,32,0.86); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,0.06);}
-  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
-  .brand{display:flex; align-items:center;}
-  .brand img{height:34px; width:auto;}
-  .nav-links-desktop{display:flex; gap:32px; font-size:.94rem; color:var(--slate);}
-  .nav-links-desktop a:hover{color:var(--white);}
-  .nav-links{display:none;}
-  .nav-cta{display:flex; align-items:center; gap:14px;}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 22px; border-radius:999px; font-weight:600; font-size:.92rem; border:1px solid transparent; cursor:pointer; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease; font-family:'Inter',sans-serif; white-space:nowrap;}
-  .btn:focus-visible{outline:2px solid var(--orange); outline-offset:3px;}
-  .btn-primary{background:var(--orange); color:#1a0a00;}
-  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 10px 24px -8px rgba(249,115,22,0.55);}
-  .btn-ghost{background:transparent; border-color:rgba(255,255,255,0.16); color:var(--white);}
-  .btn-ghost:hover{border-color:rgba(255,255,255,0.4);}
-  .btn-block{width:100%;}
-  .nav-toggle{display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer;}
-  .nav-scrim{display:none;}
-
-  @media (max-width:860px){
-    .nav-links-desktop{display:none;}
-    .nav-scrim{display:block; position:fixed; inset:64px 0 0 0; background:rgba(5,8,16,0.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:99998;}
-    .nav-scrim.open{opacity:1; pointer-events:auto;}
-    .nav-links{display:flex; position:fixed; inset:64px 0 0 0; z-index:99999; background:rgba(9,13,24,0.98); backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%); flex-direction:column; padding:32px 28px; gap:14px; font-size:1.05rem; transform:translateY(-8px); opacity:0; pointer-events:none; transition:all .2s ease; border-top:1px solid rgba(255,255,255,0.08); box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);}
-    .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
-    .nav-links a{display:block; color:var(--white); padding:12px 14px; border-radius:10px; font-weight:600; letter-spacing:0.01em; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); transition:color .2s ease, background .2s ease, transform .2s ease;}
-    .nav-links a:hover,
-    .nav-links a:focus-visible{color:var(--orange); background:rgba(249,115,22,0.14); border-color:rgba(249,115,22,0.3); transform:translateX(2px);}
-    .nav-cta .btn-ghost{display:none;}
-    .nav-toggle{display:block;}
-  }
-
-  .hero{position:relative; padding:88px 0 60px; background:radial-gradient(720px 420px at 82% -10%, rgba(249,115,22,0.16), transparent 60%), radial-gradient(600px 500px at -10% 40%, rgba(22,163,74,0.12), transparent 60%), var(--ink); overflow:hidden;}
-  .hero-grid{display:grid; grid-template-columns:1fr 1.05fr; gap:56px; align-items:center;}
-  .eyebrow{display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); font-size:.78rem; color:var(--slate); letter-spacing:.03em; text-transform:uppercase; margin-bottom:22px;}
-  .eyebrow .pip{width:6px;height:6px;border-radius:50%;background:var(--green); box-shadow:0 0 0 3px rgba(22,163,74,0.25);}
-  .hero h1{font-size:clamp(2.2rem, 4.2vw, 3.3rem); line-height:1.08; letter-spacing:-0.02em; margin:0 0 22px; font-weight:700;}
-  .hero h1 em{font-style:normal; color:var(--orange);}
-  .hero p.lede{font-size:1.1rem; line-height:1.6; color:var(--slate); max-width:500px; margin:0 0 32px;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px;}
-  .hero-trust{display:flex; gap:20px; flex-wrap:wrap; font-size:.85rem; color:var(--slate-dark);}
-  .hero-trust span{display:flex; align-items:center; gap:7px;}
-  .hero-trust svg{width:15px;height:15px; flex-shrink:0; color:var(--green);}
-
-  .browser-frame{background:#202124; border-radius:10px; overflow:hidden; box-shadow:0 60px 120px -30px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.07);}
-  .browser-tabs{display:flex; align-items:flex-end; gap:3px; padding:9px 10px 0; background:#202124;}
-  .browser-tab{display:flex; align-items:center; gap:7px; background:#35363a; border-radius:8px 8px 0 0; padding:8px 12px; font-size:.66rem; color:#c6c7ca; max-width:180px; overflow:hidden; white-space:nowrap;}
-  .browser-tab.active{background:#3c3d40; color:#f1f1f1;}
-  .browser-tab img{width:13px;height:13px;border-radius:3px; flex-shrink:0;}
-  .browser-tab span{overflow:hidden; text-overflow:ellipsis;}
-  .browser-tab .tab-x{opacity:.5; margin-left:2px;}
-  .browser-toolbar{background:#3c3d40; display:flex; align-items:center; gap:12px; padding:9px 12px;}
-  .browser-nav{display:flex; gap:14px; color:#8a8c90;}
-  .browser-nav svg{width:15px;height:15px;}
-  .browser-url{flex:1; background:#202124; border-radius:16px; padding:6px 14px; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:#c6c7ca; display:flex; align-items:center; gap:8px;}
-  .browser-url svg.lock{width:11px;height:11px; color:#8a8c90; flex-shrink:0;}
-  .browser-url .url-domain{color:#e8e9ea;}
-  .browser-url .url-path{color:#8a8c90;}
-  .browser-right{display:flex; align-items:center; gap:12px; color:#8a8c90;}
-  .browser-right svg{width:15px;height:15px;}
-  .browser-avatar{width:20px;height:20px;border-radius:50%; background:var(--orange); color:#1a0a00; font-size:.6rem; font-weight:700; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace;}
-  .browser-frame img.shot{display:block; width:100%;}
-
-  .hero-stage{position:relative;}
-  .hero-stage .browser-frame{transform:rotate(-1deg);}
-  .hero-phone{position:absolute; right:-6%; bottom:-11%; width:38%; max-width:190px; background:#05070d; border-radius:22px; padding:8px; box-shadow:0 30px 60px -18px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08); transform:rotate(3deg);}
-  .hero-phone img{border-radius:15px;}
-  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;} .hero-stage{order:-1; margin-bottom:20px; padding-bottom:0; min-width:0; display:flex; align-items:center; justify-content:center; gap:12px;} .hero-stage .browser-frame{transform:none; flex:1 1 auto; max-width:100%;} .hero-phone{position:relative; right:auto; bottom:auto; width:min(180px, 30vw); margin:0; transform:none; flex:0 0 auto;}}
-  @media (max-width:640px){.hero{padding:72px 0 48px;} .hero p.lede{font-size:1rem; line-height:1.55; max-width:100%; margin-bottom:24px;} .hero-stage{gap:8px; align-items:flex-end;} .hero-phone{width:min(140px, 34vw);} .browser-frame img.shot{aspect-ratio:auto;}}
-  @media (max-width:480px){.hero-grid{gap:30px;} .hero-ctas{flex-direction:column; align-items:stretch;} .hero-ctas .btn{width:100%; justify-content:center;} .hero-trust{gap:12px 16px;} .hero-trust span{font-size:.8rem;} .hero-stage{gap:6px;} .hero-phone{width:110px;}}
-
-  section{padding:92px 0;}
-  .section-head{max-width:640px; margin:0 0 52px;}
-  .section-head .eyebrow{margin-bottom:16px;}
-  .section-head h2{font-size:clamp(1.65rem, 3vw, 2.3rem); line-height:1.16; letter-spacing:-0.015em; margin:0 0 14px;}
-  .section-head p{color:var(--slate); font-size:1.03rem; line-height:1.65; margin:0;}
-  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
-  .eyebrow-dark{background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.1); color:var(--slate);}
-
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
-  .reveal.in{opacity:1; transform:translateY(0);}
-
-  .modules{background:var(--ink);}
-  .module-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.08); border-radius:16px; overflow:hidden;}
-  .module{background:var(--ink); padding:28px 24px; min-height:180px; display:flex; flex-direction:column; gap:12px; transition:background .2s ease;}
-  .module:hover{background:var(--ink-soft);}
-  .module .m-icon{width:36px;height:36px;border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(249,115,22,0.12); color:var(--orange);}
-  .module .m-icon svg{width:18px;height:18px;}
-  .module h3{margin:0; font-size:.98rem; font-weight:600;}
-  .module p{margin:0; font-size:.85rem; line-height:1.5; color:var(--slate);}
-  @media (max-width:900px){.module-grid{grid-template-columns:repeat(2,1fr);} .module-grid .module:last-child{grid-column:span 2;}}
-  @media (max-width:640px){.module-grid{grid-template-columns:1fr;} .module-grid .module:last-child{grid-column:span 1;}}
-
-  .tour-row{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
-  .tour-row + .tour-row{margin-top:96px;}
-  .tour-row.reverse .tour-copy{order:2;}
-  .tour-copy .eyebrow{margin-bottom:16px;}
-  .tour-copy h3{font-size:clamp(1.4rem,2.4vw,1.8rem); letter-spacing:-0.015em; margin:0 0 14px; line-height:1.22;}
-  .tour-copy p{color:var(--slate); font-size:1rem; line-height:1.65; max-width:460px; margin:0 0 22px;}
-  .tour-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
-  .tour-list li{display:flex; gap:10px; align-items:flex-start; font-size:.92rem; color:#dbe2ee; line-height:1.5;}
-  .tour-list svg{width:16px;height:16px; color:var(--green); flex-shrink:0; margin-top:3px;}
-  @media (max-width:900px){.tour-row, .tour-row.reverse{grid-template-columns:1fr;} .tour-row.reverse .tour-copy{order:0;} .tour-row + .tour-row{margin-top:64px;}}
-
-  .spotlight{background:var(--paper); color:#241d0f;}
-  .spotlight .wrap{display:grid; grid-template-columns:0.95fr 1.05fr; gap:60px; align-items:center;}
-  .spotlight .eyebrow{background:rgba(36,29,15,0.06); border-color:rgba(36,29,15,0.12); color:#6b5e3d;}
-  .spotlight .eyebrow .pip{background:var(--orange-deep); box-shadow:0 0 0 3px rgba(194,87,10,0.18);}
-  .spotlight h2{font-size:clamp(1.65rem,3vw,2.2rem); letter-spacing:-0.015em; line-height:1.18; margin:0 0 18px;}
-  .spotlight p.lede{font-size:1.02rem; line-height:1.65; color:#5b5238; max-width:480px; margin:0 0 26px;}
-  .spot-list{list-style:none; margin:0 0 30px; padding:0; display:flex; flex-direction:column; gap:14px;}
-  .spot-list li{display:flex; gap:12px; align-items:flex-start; font-size:.94rem; line-height:1.5; color:#3a331f;}
-  .spot-list svg{width:18px;height:18px; flex-shrink:0; margin-top:2px; color:var(--green);}
-  .spotlight .browser-frame{box-shadow:0 30px 60px -20px rgba(36,29,15,0.35), 0 0 0 1px rgba(0,0,0,0.05);}
-  @media (max-width:900px){.spotlight .wrap{grid-template-columns:1fr;}}
-
-  .pwa{background:var(--ink);}
-  .pwa .wrap{display:grid; grid-template-columns:0.8fr 1.2fr; gap:64px; align-items:center;}
-  .pwa-steps{list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:22px;}
-  .pwa-steps li{display:flex; gap:16px; align-items:flex-start;}
-  .pwa-steps .num{width:30px;height:30px;border-radius:8px; flex-shrink:0; background:rgba(249,115,22,0.14); color:var(--orange); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:.82rem; font-weight:600;}
-  .pwa-steps h4{margin:0 0 4px; font-size:.98rem;}
-  .pwa-steps p{margin:0; font-size:.87rem; color:var(--slate); line-height:1.5;}
-  .phone-shell{margin:0 auto; width:min(230px, 100%); background:#05070d; border-radius:28px; padding:10px; box-shadow:0 36px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.07);}
-  .phone-shell img{border-radius:18px;}
-  .pwa-phones{display:flex; gap:18px; justify-content:center; align-items:flex-end;}
-  .pwa-phones .phone-shell:nth-child(2){width:min(200px,100%); opacity:.9; transform:translateY(14px);}
-  @media (max-width:900px){.pwa .wrap{grid-template-columns:1fr;} .pwa .phones-wrap{order:-1;}}
-
-  .pricing{background:var(--ink);}
-  .billing-toggle{display:inline-flex; align-items:center; gap:14px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:6px; border-radius:999px; margin:0 auto 52px;}
-  .billing-toggle button{border:none; background:transparent; color:var(--slate); font-family:'Inter',sans-serif; font-size:.9rem; font-weight:600; padding:9px 18px; border-radius:999px; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all .2s ease;}
-  .billing-toggle button.active{background:var(--orange); color:#1a0a00;}
-  .billing-toggle .save-pill{font-family:'IBM Plex Mono',monospace; font-size:.66rem; background:rgba(22,163,74,0.18); color:var(--green-soft); padding:2px 7px; border-radius:6px;}
-  .billing-wrap{display:flex; justify-content:center;}
-  .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:820px; margin:0 auto;}
-  .plan{background:var(--ink-soft); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:32px 28px; display:flex; flex-direction:column; position:relative;}
-  .plan.pop{border-color:rgba(249,115,22,0.5); box-shadow:0 0 0 1px rgba(249,115,22,0.2), 0 30px 60px -30px rgba(249,115,22,0.4);}
-  .plan-tag{position:absolute; top:-13px; left:28px; background:var(--orange); color:#1a0a00; font-size:.7rem; font-weight:700; padding:5px 12px; border-radius:999px;}
-  .plan h3{margin:0 0 6px; font-size:1.15rem;}
-  .plan .plan-desc{color:var(--slate); font-size:.85rem; margin:0 0 22px; min-height:36px; line-height:1.5;}
-  .plan-price{font-family:'IBM Plex Mono',monospace; margin-bottom:4px;}
-  .plan-price .amt{font-size:2.1rem; font-weight:600;}
-  .plan-price .per{font-size:.85rem; color:var(--slate);}
-  .plan-note{font-size:.76rem; color:var(--green-soft); margin-bottom:22px; min-height:16px;}
-  .plan-trial{font-size:.78rem; color:var(--slate); margin-bottom:22px;}
-  .plan-feats{list-style:none; padding:0; margin:0 0 28px; display:flex; flex-direction:column; gap:11px; flex:1;}
-  .plan-feats li{display:flex; gap:10px; font-size:.87rem; align-items:flex-start; color:#dbe2ee;}
-  .plan-feats li.off{color:#4c586e;}
-  .plan-feats svg{width:16px;height:16px; flex-shrink:0; margin-top:2px;}
-  .plan-feats li.off svg{color:#3a4356;}
-  .plan-feats li:not(.off) svg{color:var(--green);}
-  @media (max-width:960px){.plans{grid-template-columns:1fr; max-width:420px; margin:0 auto;}}
-
-  .testimonials{background:var(--paper); color:#241d0f;}
-  .testimonials .eyebrow{background:rgba(36,29,15,0.06); border-color:rgba(36,29,15,0.12); color:#6b5e3d;}
-  .testimonials .eyebrow .pip{background:var(--orange-deep); box-shadow:0 0 0 3px rgba(194,87,10,0.18);}
-  .testimonials .section-head h2{color:#241d0f;}
-  .testimonials .section-head p{color:#5b5238;}
-  .t-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
-  .t-card{background:#ffffff; border:1px solid rgba(36,29,15,0.08); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:18px; box-shadow:0 20px 40px -28px rgba(36,29,15,0.25);}
-  .t-quote{font-size:.95rem; line-height:1.65; color:#3a331f; margin:0;}
-  .t-person{display:flex; align-items:center; gap:12px;}
-  .t-avatar{width:42px;height:42px;border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:.9rem; color:#fff; flex-shrink:0;}
-  .t-name{font-weight:600; font-size:.88rem; color:#241d0f;}
-  .t-role{font-size:.78rem; color:#8a7f60;}
-  .t-note{text-align:center; font-size:.78rem; color:#8a7f60; margin-top:36px;}
-  @media (max-width:900px){.t-grid{grid-template-columns:1fr;}}
-
-  .faq{background:var(--ink);}
-  .faq-list{display:flex; flex-direction:column; gap:1px; background:rgba(255,255,255,0.08); border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.08);}
-  .faq-item{background:var(--ink);}
-  .faq-q{width:100%; text-align:left; background:none; border:none; color:var(--white); padding:22px 26px; font-size:1rem; font-weight:600; font-family:'Inter',sans-serif; display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:16px;}
-  .faq-q svg{width:18px;height:18px; color:var(--orange); flex-shrink:0; transition:transform .25s ease;}
-  .faq-item.open .faq-q svg{transform:rotate(45deg);}
-  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
-  .faq-a p{margin:0; padding:0 26px 22px; color:var(--slate); font-size:.92rem; line-height:1.6; max-width:640px;}
-
-  .final-cta{background:linear-gradient(160deg, #1a0f04, var(--ink) 60%); text-align:center; position:relative; overflow:hidden;}
-  .final-cta::before{content:""; position:absolute; inset:0; background:radial-gradient(600px 300px at 50% 0%, rgba(249,115,22,0.22), transparent 70%);}
-  .final-cta .wrap{position:relative;}
-  .final-cta h2{font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 16px; letter-spacing:-0.02em;}
-  .final-cta p{color:var(--slate); font-size:1.03rem; margin:0 0 34px;}
-  .final-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-
-  footer{background:#070b14; padding:56px 0 28px; border-top:1px solid rgba(255,255,255,0.06);}
-  .foot-grid{display:grid; grid-template-columns:1.3fr repeat(3,1fr); gap:40px; margin-bottom:40px;}
-  .foot-brand img{height:30px; width:auto; margin-bottom:14px;}
-  .foot-brand p{color:var(--slate); font-size:.88rem; line-height:1.6; max-width:280px; margin:0;}
-  .foot-col h5{font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--slate-dark); margin:0 0 16px;}
-  .foot-col ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:11px;}
-  .foot-col a{font-size:.88rem; color:var(--slate); text-decoration:none;}
-  .foot-col a:hover{color:var(--white);}
-  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.06); font-size:.8rem; color:var(--slate-dark);}
-  @media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
-</style>
 </head>
 <body>
-
-<header>
-  <nav class="wrap">
-    <a href="#" class="brand" aria-label="STOCKAM — Accueil">
-      <img src="/assets/logo.png" width="225" height="70" alt="Logo STOCKAM, application de gestion de stock">
+<!--HEADER-->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="brand" href="/" aria-label="STOCKAM, accueil">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 2.5 22.5h43z" fill="#FB923C"/><path d="M8 22.5h32V40a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#F97316"/><path d="M19.5 30h9v13h-9z" fill="#0B1120"/><rect x="11.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><rect x="30.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><circle cx="40.5" cy="8.5" r="5" fill="#22C55E"/></svg>
+      <span>STOCK<b>AM</b></span>
     </a>
-    <div class="nav-links-desktop">
-      <a href="#modules">Fonctionnalités</a>
-      <a href="#comptabilite">Comptabilité</a>
-      <a href="#pwa">Application</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#avis">Avis</a>
-      <a href="#faq">Questions</a>
-    </div>
-    <div class="nav-cta">
-      <a href="#tarifs" class="btn btn-ghost">Voir les tarifs</a>
-      <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-primary">Essai gratuit</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="/#fonctions">Fonctionnalités</a></li>
+      <li><a href="/#tarifs">Tarifs</a></li>
+      <li><a href="/#qui">Qui sommes-nous</a></li>
+      <li><a href="/#faq">Questions</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm nav-cta" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="en-tete">Essai gratuit</a>
+      <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg class="ic ic-open" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg>
+        <svg class="ic ic-close" aria-hidden="true"><use href="/assets/img/icons.svg#x"/></svg>
+      </button>
     </div>
   </nav>
 </header>
+<!--/HEADER-->
 
-<div class="nav-scrim" id="navScrim"></div>
-<div class="nav-links" id="navLinks">
-  <a href="#modules">Fonctionnalités</a>
-  <a href="#comptabilite">Comptabilité</a>
-  <a href="#pwa">Application</a>
-  <a href="#tarifs">Tarifs</a>
-  <a href="#avis">Avis</a>
-  <a href="#faq">Questions</a>
-</div>
+<main id="contenu">
 
-<main>
+  <!-- 1. Accroche -->
+  <section class="hero" aria-labelledby="titre-accroche">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Gestion de stock, ventes et caisse</span>
+        <h1 id="titre-accroche">Votre stock, vos ventes et votre bénéfice, <em>sur votre téléphone.</em></h1>
+        <p class="lede">Fini le carnet et les calculs du soir. STOCKAM enregistre chaque vente, met votre stock à jour tout seul et vous montre ce que vous gagnez vraiment. Conçu au Mali pour les commerçants d'Afrique de l'Ouest.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://app.stockam.app/" data-hero-cta data-track="essai_gratuit" data-place="accroche">Essayer gratuitement 14 jours</a>
+          <a class="btn btn-ghost" href="#demo"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#play"/></svg>Comment ça marche</a>
+        </div>
+        <ul class="checks">
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Payez par mobile money</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Sans engagement</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>S'installe sur votre téléphone comme une application</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.stockam.app</span></div>
+          <picture>
+            <!-- Sur mobile, ce cadre est masqué : on pointe vers l'image téléphone (déjà téléchargée) pour ne rien charger en plus. -->
+            <source media="(max-width: 899px)" srcset="/assets/screens/dashboard-mobile.webp">
+            <img src="/assets/screens/dashboard-desktop.webp" width="1440" height="758" fetchpriority="high" alt="Tableau de bord STOCKAM sur ordinateur : bouton Nouvelle vente, chiffre d'affaires du jour, solde de caisse et dernières ventes">
+          </picture>
+        </div>
+        <div class="phone">
+          <img src="/assets/screens/dashboard-mobile.webp" width="500" height="718" fetchpriority="high" alt="Tableau de bord STOCKAM sur téléphone : bouton Nouvelle vente, chiffre d'affaires du jour et solde de caisse">
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow"><span class="pip"></span> Application web installable — sans matériel de caisse</div>
-      <h1>La caisse et le stock<br>de votre commerce,<br><em>sous contrôle.</em></h1>
-      <p class="lede">STOCKAM gère les ventes, le stock et la caisse en un seul outil, même avec une connexion instable.</p>
+  <!-- 2. Le problème -->
+  <section class="section section-alt" id="probleme" aria-labelledby="titre-probleme">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Le problème</span>
+        <h2 id="titre-probleme">Ça vous arrive aussi ?</h2>
+        <p class="lede">Avec un carnet et une calculatrice, un commerce perd de l'argent sans savoir où.</p>
+      </div>
+      <ul class="pain-grid">
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#wallet"/></svg></span><p><strong>L'argent ne tombe pas juste le soir</strong>Les ventes de la journée et l'argent de la caisse ne correspondent pas, et personne ne sait pourquoi.</p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#package"/></svg></span><p><strong>De la marchandise disparaît</strong>Vol, perte, casse ou erreur : sans suivi, impossible de savoir ce qui manque, ni depuis quand.</p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#alert"/></svg></span><p><strong>« Il n'y en a plus »</strong>La rupture se voit trop tard, et le client part acheter chez le voisin.</p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg></span><p><strong>Vous vendez, mais combien gagnez-vous ?</strong>Ce que vous encaissez n'est pas votre bénéfice. Sans le prix d'achat et les dépenses, le vrai gain reste inconnu.</p></li>
+        <li class="pain"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#book"/></svg></span><p><strong>Le carnet est perdu ou abîmé</strong>Mouillé, déchiré, illisible ou oublié : des mois de ventes disparaissent avec lui.</p></li>
+        <li class="pain pain-answer"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg></span><p><strong>STOCKAM règle ces problèmes</strong>Chaque vente est notée, le stock se met à jour tout seul et le bénéfice se calcule pour vous. <a class="link" href="#fonctions">Voir comment</a></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Pour qui -->
+  <section class="section" id="pour-qui" aria-labelledby="titre-pour-qui">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Pour qui</span>
+        <h2 id="titre-pour-qui">Pensé pour votre commerce</h2>
+        <p class="lede">Que vous vendiez du riz, du ciment ou des téléphones, STOCKAM s'adapte à vos produits.</p>
+      </div>
+      <ul class="trades">
+        <li><a class="trade" href="/gestion-stock-boutique-bamako"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#store"/></svg></span><strong>Boutique</strong><small>Alimentation, articles du quotidien</small></a></li>
+        <li><a class="trade" href="/logiciel-gestion-quincaillerie-mali"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#wrench"/></svg></span><strong>Quincaillerie</strong><small>Ciment, fer à béton, outillage</small></a></li>
+        <li><a class="trade" href="/logiciel-supermarche-mali"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#cart"/></svg></span><strong>Supermarché</strong><small>Supérettes et libres-services</small></a></li>
+        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#warehouse"/></svg></span><strong>Dépôt</strong><small>Boissons, gros et demi-gros</small></div></li>
+        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span><strong>Électronique</strong><small>Téléphones, accessoires, électroménager</small></div></li>
+        <li><div class="trade"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#shirt"/></svg></span><strong>Tissus</strong><small>Pagnes, bazin, habillement</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Six bénéfices -->
+  <section class="section tight-top" id="fonctions" aria-labelledby="titre-fonctions">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Fonctionnalités</span>
+        <h2 id="titre-fonctions">Ce que STOCKAM fait pour vous</h2>
+      </div>
+      <ul class="benefits">
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg></span><h3>Vendez en quelques secondes</h3><p>Choisissez le produit, la quantité, validez. Le stock et la caisse se mettent à jour au même moment.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#bell"/></svg></span><h3>Ne tombez plus en rupture</h3><p>STOCKAM vous prévient dès qu'un produit passe sous le seuil que vous avez choisi.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#trend"/></svg></span><h3>Connaissez votre vrai bénéfice</h3><p>Ventes, coût de la marchandise et dépenses : vous voyez ce que vous gagnez vraiment.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#book-open"/></svg></span><h3>Une caisse toujours juste</h3><p>Chaque entrée et chaque sortie d'argent est notée dans le livre journal. Le solde est calculé pour vous.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#receipt"/></svg></span><h3>Sachez qui vous doit de l'argent</h3><p>Suivez les ventes pas encore payées et ce que vous devez à vos fournisseurs.</p></li>
+        <li class="benefit"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#users"/></svg></span><h3>Travaillez à plusieurs</h3><p>Chaque vendeur a son propre accès, et le livre journal indique qui a enregistré quoi. Jusqu'à 3 personnes avec Business, sans limite avec Pro.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Vendre -->
+  <section class="section section-alt" id="vendre" aria-labelledby="titre-vendre">
+    <div class="wrap feature">
+      <div class="feature-copy">
+        <span class="kicker">Vendre</span>
+        <h2 id="titre-vendre">Une vente enregistrée en quelques secondes</h2>
+        <p>Touchez un produit parmi vos meilleures ventes, ou cherchez-le par son nom ou son code-barres. Validez : STOCKAM retire la marchandise du stock et ajoute l'argent à la caisse, au même moment. Plus besoin de tout recopier le soir.</p>
+        <ul class="ticks">
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Vente payée, à crédit ou payée en partie : le reste à payer est noté</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Paiement en espèces, par mobile money ou par carte</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Chaque vente reçoit un numéro, et peut être corrigée ou annulée</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg><span>Reçu PDF à envoyer au client <span class="tag">Formule Pro</span></span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-media">
+        <div class="shot-img">
+          <img src="/assets/screens/zoom-nouvelle-vente.webp" width="800" height="329" loading="lazy" decoding="async" alt="Écran Nouvelle vente de STOCKAM : produits les plus vendus, panier, total à payer, statut Payé, Crédit ou Partiel et mode de paiement">
+          <div class="shot-pins" aria-hidden="true">
+            <span class="pin" style="--x:33%;--y:26%">1</span>
+            <span class="pin" style="--x:64.5%;--y:45%">2</span>
+            <span class="pin" style="--x:64.5%;--y:85%">3</span>
+          </div>
+        </div>
+        <figcaption>
+          <ol class="legend">
+            <li>Vos produits les plus vendus : un toucher ajoute l'article</li>
+            <li>Payé, à crédit ou paiement partiel</li>
+            <li>Espèces, mobile money ou carte</li>
+          </ol>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. Suivre le stock -->
+  <section class="section" id="stock" aria-labelledby="titre-stock">
+    <div class="wrap feature reverse">
+      <div class="feature-copy">
+        <span class="kicker">Suivre le stock</span>
+        <h2 id="titre-stock">Votre stock se met à jour tout seul</h2>
+        <p>À chaque vente, la quantité baisse. À chaque arrivage, elle monte. Chaque mouvement est noté avec la date et le motif : vous savez toujours pourquoi une quantité a changé.</p>
+        <ul class="ticks">
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Alerte dès qu'un produit passe sous votre seuil</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Historique de toutes les entrées et sorties</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Inventaire et corrections (casse, erreur de saisie), toujours avec un motif</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Prix d'achat et prix de vente notés pour chaque produit</li>
+        </ul>
+      </div>
+      <figure class="shot feature-media">
+        <div class="shot-img">
+          <img src="/assets/screens/zoom-alerte-stock.webp" width="800" height="234" loading="lazy" decoding="async" alt="Alertes de stock dans STOCKAM : produits en rupture ou en stock faible, avec la quantité restante et le seuil d'alerte">
+          <div class="shot-pins" aria-hidden="true">
+            <span class="pin" style="--x:22%;--y:31%">1</span>
+            <span class="pin" style="--x:86%;--y:27%">2</span>
+          </div>
+        </div>
+        <figcaption>
+          <ol class="legend">
+            <li>Rupture ou stock faible : les produits à racheter</li>
+            <li>La quantité restante, comparée au seuil que vous avez choisi</li>
+          </ol>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. Connaître son bénéfice -->
+  <section class="section section-alt" id="benefice" aria-labelledby="titre-benefice">
+    <div class="wrap feature">
+      <div class="feature-copy">
+        <span class="kicker">Connaître son bénéfice</span>
+        <h2 id="titre-benefice">Sachez enfin combien vous gagnez</h2>
+        <p>STOCKAM part de ce que vous avez vendu, retire ce que la marchandise vous a coûté, puis vos dépenses (transport, loyer…). Il reste votre résultat net : ce que vous avez vraiment gagné. Pour aujourd'hui, la semaine, le mois ou les dates de votre choix.</p>
+        <p class="explain"><strong>Le « fonds de roulement », c'est quoi ?</strong><br>C'est tout l'argent qui fait tourner votre commerce : l'argent en caisse, plus la valeur de la marchandise en stock, plus ce que vos clients vous doivent, moins ce que vous devez à vos fournisseurs. STOCKAM le calcule pour vous.</p>
+        <ul class="ticks">
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Livre journal tenu automatiquement : chaque vente et chaque dépense y est notée</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Le bénéfice de chaque produit, du plus rentable au moins rentable</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Statistiques et bénéfices inclus dans les deux formules</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg><span>Livre journal en PDF pour votre comptable <span class="tag">Formule Pro</span></span></li>
+        </ul>
+      </div>
+      <figure class="shot feature-media">
+        <div class="shot-img">
+          <img src="/assets/screens/zoom-benefice.webp" width="769" height="415" loading="lazy" decoding="async" alt="Écran Statistiques de STOCKAM : résultat net, chiffre d'affaires, calcul détaillé (coût des marchandises, bénéfice brut, dépenses) et fonds de roulement">
+          <div class="shot-pins" aria-hidden="true">
+            <span class="pin" style="--x:40%;--y:11%">1</span>
+            <span class="pin" style="--x:48%;--y:58%">2</span>
+            <span class="pin" style="--x:48%;--y:94%">3</span>
+          </div>
+        </div>
+        <figcaption>
+          <ol class="legend">
+            <li>Le résultat net de la période, après dépenses</li>
+            <li>Le calcul détaillé : ventes − coût des marchandises − dépenses</li>
+            <li>Le fonds de roulement, calculé pour vous</li>
+          </ol>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. Vidéo de démonstration -->
+  <section class="section" id="demo" aria-labelledby="titre-demo">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Démonstration</span>
+        <h2 id="titre-demo">Voir STOCKAM en action</h2>
+        <p class="lede">Découvrez comment enregistrer une vente, suivre votre stock et lire votre bénéfice.</p>
+      </div>
+      <!-- {{A_FOURNIR: VIDEO_DEMO}} : mettez dans data-video l'adresse YouTube (ou l'identifiant) ou un fichier .mp4. Rien n'est chargé avant le clic. -->
+      <div class="video" data-video="{{A_FOURNIR: VIDEO_DEMO}}" data-title="Démonstration de STOCKAM">
+        <button class="video-btn" type="button">
+          <img src="/assets/screens/dashboard-desktop.webp" width="1440" height="758" loading="lazy" decoding="async" alt="">
+          <span class="video-play"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#play"/></svg></span>
+          <span class="video-label">Lire la vidéo de démonstration</span>
+        </button>
+      </div>
+      <p class="center muted" style="margin-top:1.5rem">Vous préférez qu'on vous montre ?
+        <a class="link" data-wa-demo href="https://wa.me/22379740816?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20STOCKAM%20pour%20mon%20commerce." target="_blank" rel="noopener" data-track="whatsapp" data-place="video">Demander une démo sur WhatsApp</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. Démarrer en 3 étapes -->
+  <section class="section section-light" id="demarrer" aria-labelledby="titre-demarrer">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Démarrer</span>
+        <h2 id="titre-demarrer">Démarrer en 3 étapes</h2>
+        <p class="lede">Pas besoin d'informaticien : vous pouvez commencer aujourd'hui.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-num" aria-hidden="true">1</span><h3>Créez votre compte</h3><p>Ouvrez app.stockam.app sur votre téléphone et inscrivez votre commerce. Vos 14 jours gratuits commencent tout de suite.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">2</span><h3>Ajoutez vos produits</h3><p>Pour chaque produit : le nom, le prix d'achat, le prix de vente et la quantité en stock. Commencez par ceux que vous vendez le plus.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">3</span><h3>Vendez</h3><p>Enregistrez chaque vente au moment où elle se fait. Le stock, la caisse et le bénéfice se calculent tout seuls.</p></li>
+      </ol>
+      <div class="install" id="installer">
+        <div>
+          <span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span>
+          <h3 style="margin-top:.9rem">Installez STOCKAM sur votre téléphone</h3>
+          <p>Il s'installe comme une application, sans passer par le Play Store, et s'ouvre d'un geste depuis l'écran d'accueil.</p>
+        </div>
+        <div>
+          <h3>Sur Android</h3>
+          <ol>
+            <li>Ouvrez app.stockam.app dans Chrome</li>
+            <li>Touchez le menu ⋮ en haut à droite</li>
+            <li>Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil »</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Sur iPhone</h3>
+          <ol>
+            <li>Ouvrez app.stockam.app dans Safari</li>
+            <li>Touchez le bouton Partager</li>
+            <li>Choisissez « Sur l'écran d'accueil »</li>
+          </ol>
+        </div>
+      </div>
+      <p class="center" style="margin:2rem 0 0"><a class="btn btn-primary" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="etapes">Créer mon compte gratuitement</a></p>
+    </div>
+  </section>
+
+  <!-- 10. Tarifs -->
+  <section class="section" id="tarifs" aria-labelledby="titre-tarifs">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Tarifs</span>
+        <h2 id="titre-tarifs">Un prix clair, sans surprise</h2>
+        <p class="lede">14 jours gratuits sur les deux formules. Changez de formule ou arrêtez quand vous voulez.</p>
+      </div>
+      <div class="center">
+        <div class="billing" role="group" aria-label="Période de paiement">
+          <button type="button" data-billing="monthly" aria-pressed="true">Mensuel</button>
+          <button type="button" data-billing="annual" aria-pressed="false">Annuel <span class="pill">2 mois offerts</span></button>
+        </div>
+      </div>
+      <div class="plans" aria-live="polite">
+        <article class="plan is-reco" aria-labelledby="plan-business">
+          <span class="plan-badge">Recommandé</span>
+          <h3 id="plan-business">Business</h3>
+          <p class="plan-desc">Tout pour gérer votre commerce et suivre vos bénéfices.</p>
+          <p class="price"><span class="amount" data-monthly="5 900" data-annual="59 000">5 900</span> <span class="unit" data-monthly="F CFA / mois" data-annual="F CFA / an">F CFA / mois</span></p>
+          <p class="price-note" data-monthly="Soit moins de 200 F CFA par jour." data-annual="Soit 4 917 F CFA par mois. Vous économisez 11 800 F CFA.">Soit moins de 200 F CFA par jour.</p>
+          <ul class="feats">
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Produits illimités</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Jusqu'à 3 utilisateurs</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Ventes et stock</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Livre journal (caisse)</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Clients et fournisseurs</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Statistiques et bénéfices</li>
+            <li class="off"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#x"/></svg><span><span class="sr-only">Non inclus : </span>Export PDF (reçus, livre journal)</span></li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="https://app.stockam.app/?plan=business" data-track="choisir_plan" data-plan="business" data-place="tarifs">Choisir Business</a>
+        </article>
+        <article class="plan" aria-labelledby="plan-pro">
+          <h3 id="plan-pro">Pro</h3>
+          <p class="plan-desc">Pour les équipes : utilisateurs illimités et documents PDF.</p>
+          <p class="price"><span class="amount" data-monthly="11 900" data-annual="119 000">11 900</span> <span class="unit" data-monthly="F CFA / mois" data-annual="F CFA / an">F CFA / mois</span></p>
+          <p class="price-note" data-monthly="Soit moins de 400 F CFA par jour." data-annual="Soit 9 917 F CFA par mois. Vous économisez 23 800 F CFA.">Soit moins de 400 F CFA par jour.</p>
+          <ul class="feats">
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Produits illimités</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Utilisateurs illimités</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Ventes et stock</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Livre journal (caisse)</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Clients et fournisseurs</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Statistiques et bénéfices</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Export PDF (reçus, livre journal)</li>
+            <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Support prioritaire</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://app.stockam.app/?plan=pro" data-track="choisir_plan" data-plan="pro" data-place="tarifs">Choisir Pro</a>
+        </article>
+      </div>
+      <ul class="reassure">
+        <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg><span>Payez par mobile money via Ligdicash <span class="todo">{{A_FOURNIR: opérateurs acceptés}}</span></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Sans engagement</li>
+        <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Aide à la mise en route sur WhatsApp</li>
+      </ul>
+      <p class="multi">Plusieurs boutiques ou un supermarché ? <a class="link" href="https://wa.me/22379740816?text=Bonjour%2C%20j'ai%20plusieurs%20boutiques.%20STOCKAM%20peut-il%20me%20convenir%20%3F" target="_blank" rel="noopener" data-track="whatsapp" data-place="tarifs-multi">Écrivez-nous sur WhatsApp</a> : nous regardons ensemble ce qui vous convient.</p>
+    </div>
+  </section>
+
+  <!-- 11. Sécurité -->
+  <section class="section section-alt" id="securite" aria-labelledby="titre-securite">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Sécurité</span>
+        <h2 id="titre-securite">Vos données sont en sécurité</h2>
+        <p class="lede">Vos chiffres sont précieux. Voici comment nous les protégeons.</p>
+      </div>
+      <ul class="trust-grid">
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#cloud"/></svg></span><div><h3>Hébergées en ligne</h3><p>Vos données sont stockées chez Supabase, un hébergeur spécialisé, et pas seulement dans votre téléphone.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#grid"/></svg></span><div><h3>Chaque commerce est séparé</h3><p>Aucun autre commerçant ne peut voir vos produits, vos ventes ou votre caisse.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#lock"/></svg></span><div><h3>Connexion protégée</h3><p>Les échanges sont chiffrés (HTTPS) et votre mot de passe aussi : même notre équipe ne peut pas le lire.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#phone"/></svg></span><div><h3>Téléphone perdu ou changé ?</h3><p>Reconnectez-vous sur un autre appareil : vous retrouvez tout.</p></div></li>
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#file"/></svg></span><div><h3>Vos données vous appartiennent</h3><p>Demandez à tout moment une copie de vos données ou la suppression de votre compte.</p></div></li>
+        <!-- {{A_FOURNIR: sauvegardes automatiques — n'ajouter une carte « Sauvegardes » que si leur existence et leur fréquence sont confirmées}} -->
+        <li class="trust"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#shield"/></svg></span><div><h3>Tout est expliqué</h3><p>Quelles données, pourquoi, combien de temps : lisez notre <a class="link" href="/confidentialite">politique de confidentialité</a>.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 12. Témoignages : masqués tant qu'il n'y a pas de vrais avis.
+       Pour les afficher : retirez l'attribut « hidden » de la section, puis copiez le modèle
+       <template> autant de fois que nécessaire dans .t-grid en remplissant chaque {{A_FOURNIR}}. -->
+  <section class="section section-light" id="avis" aria-labelledby="titre-avis" hidden>
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Ils utilisent STOCKAM</span>
+        <h2 id="titre-avis">Ce qu'en disent des commerçants</h2>
+      </div>
+      <div class="t-grid"></div>
+      <template id="modele-avis">
+        <figure class="t-card">
+          <img src="/assets/img/avis/{{A_FOURNIR: photo-de-la-boutique}}.webp" width="800" height="600" loading="lazy" decoding="async" alt="{{A_FOURNIR: description de la photo, ex. Devanture de la quincaillerie X à Sikasso}}">
+          <div class="t-body">
+            <p class="t-result">{{A_FOURNIR: résultat chiffré réel, ex. « 0 rupture de ciment depuis 3 mois »}}</p>
+            <blockquote><p>« {{A_FOURNIR: citation exacte du commerçant}} »</p></blockquote>
+            <figcaption><strong>{{A_FOURNIR: nom du commerce}}</strong>{{A_FOURNIR: métier}}, {{A_FOURNIR: ville}}</figcaption>
+          </div>
+        </figure>
+      </template>
+    </div>
+  </section>
+
+  <!-- 13. Qui sommes-nous -->
+  <section class="section section-light" id="qui" aria-labelledby="titre-qui">
+    <div class="wrap about">
+      <div>
+        <span class="kicker">Qui sommes-nous</span>
+        <h2 id="titre-qui">Conçu au Mali, par Djam Fini</h2>
+        <p>STOCKAM est édité par Djam Fini, éditeur de logiciels malien basé à Bamako, avec une équipe produit à Kadiolo.</p>
+        <p>Nous l'avons conçu en observant de près comment les commerçants maliens gèrent leur stock et calculent leur bénéfice : le carnet de ventes, la calculatrice, le compte de la caisse le soir. STOCKAM n'est pas un logiciel étranger adapté après coup. Il a été pensé dès le départ pour un commerce d'ici : en francs CFA, sur téléphone, avec une connexion qui coupe parfois.</p>
+        <p><a class="link" href="/a-propos">En savoir plus sur Djam Fini</a></p>
+      </div>
+      <div class="about-card">
+        <h3>Djam Fini en bref</h3>
+        <dl class="facts">
+          <div><dt>Éditeur</dt><dd>Djam Fini, entreprise individuelle</dd></div>
+          <div><dt>Siège</dt><dd>Bamako, Mali</dd></div>
+          <div><dt>Équipe produit</dt><dd>Kadiolo, Mali</dd></div>
+          <div><dt>Activité</dt><dd>Fourniture de services numériques</dd></div>
+          <div><dt>Contact</dt><dd><a class="link" href="mailto:djamfini@gmail.com">djamfini@gmail.com</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Questions fréquentes -->
+  <section class="section" id="faq" aria-labelledby="titre-faq">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Questions</span>
+        <h2 id="titre-faq">Vos questions, nos réponses</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Pourquoi payer alors qu'un cahier est gratuit ?</summary><div class="answer"><p>Un cahier ne calcule rien, ne vous prévient pas avant une rupture et peut être perdu, volé ou mouillé. STOCKAM fait les calculs à votre place et garde vos données en ligne. Avec la formule Business, cela revient à moins de 200 F CFA par jour.</p></div></details>
+        <details><summary>Faut-il acheter un ordinateur ou une caisse enregistreuse ?</summary><div class="answer"><p>Non. Un téléphone avec internet suffit. STOCKAM fonctionne aussi sur ordinateur si vous en avez un. Pas besoin de caisse enregistreuse ni d'imprimante pour commencer.</p></div></details>
+        <details><summary>Comment installer STOCKAM sur mon téléphone ?</summary><div class="answer"><p>Pas besoin du Play Store. Ouvrez app.stockam.app dans Chrome (Android) ou Safari (iPhone), puis choisissez « Ajouter à l'écran d'accueil ». L'icône STOCKAM apparaît à côté de vos autres applications. <a class="link" href="#installer">Voir les étapes</a></p></div></details>
+        <details><summary>Et si la connexion internet coupe ?</summary><div class="answer"><p>STOCKAM est pensé pour les réseaux instables. Si la connexion coupe un instant, vos dernières informations restent affichées. <span class="todo">{{A_FOURNIR: préciser si l'on peut enregistrer une vente sans réseau}}</span></p></div></details>
+        <details><summary>Je ne suis pas à l'aise avec le téléphone. C'est compliqué ?</summary><div class="answer"><p>Si vous savez utiliser WhatsApp, vous saurez utiliser STOCKAM : peu d'étapes et des mots simples. Et si vous bloquez, <a class="link" href="https://wa.me/22379740816?text=Bonjour%2C%20j'ai%20besoin%20d'aide%20pour%20d%C3%A9marrer%20avec%20STOCKAM." target="_blank" rel="noopener" data-track="whatsapp" data-place="faq">écrivez-nous sur WhatsApp</a> : nous vous aidons à démarrer.</p></div></details>
+        <details><summary>Comment payer l'abonnement ?</summary><div class="answer"><p>Par mobile money, en ligne, via Ligdicash. Pas besoin de carte bancaire. <span class="todo">{{A_FOURNIR: opérateurs acceptés}}</span></p></div></details>
+        <details><summary>Que se passe-t-il si je perds mon téléphone ?</summary><div class="answer"><p>Vos données sont enregistrées en ligne, pas dans le téléphone. Reconnectez-vous avec votre compte depuis un autre téléphone ou un ordinateur : vous retrouvez vos produits, vos ventes et votre livre journal.</p></div></details>
+        <details><summary>Puis-je changer de formule ou arrêter ?</summary><div class="answer"><p>Oui, à tout moment depuis votre profil, sans engagement ni pénalité. Vos données restent intactes quand vous changez de formule.</p></div></details>
+        <details><summary>Le livre journal remplace-t-il un comptable ?</summary><div class="answer"><p>Non. Il note chaque entrée et chaque sortie d'argent au jour le jour, ce qui facilite beaucoup le travail avec un comptable. Avec la formule Pro, vous pouvez l'exporter en PDF. Pour les questions fiscales et juridiques, un comptable reste nécessaire.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Appel final -->
+  <section class="section cta-final" aria-labelledby="titre-final">
+    <div class="wrap">
+      <h2 id="titre-final">Prêt à savoir, chaque soir, ce que vous avez vraiment gagné ?</h2>
+      <p>14 jours gratuits. Ensuite, paiement par mobile money. Sans engagement.</p>
       <div class="hero-ctas">
-        <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-primary">Démarrer les 14 jours gratuits</a>
-        <a href="#pwa" class="btn btn-ghost">Comment ça marche</a>
-      </div>
-      <div class="hero-trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Sans engagement</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Installable comme une app</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Pensé pour le F CFA</span>
+        <a class="btn btn-primary" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="final">Commencer l'essai gratuit</a>
+        <a class="btn btn-wa" href="https://wa.me/22379740816?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20STOCKAM%20pour%20mon%20commerce." target="_blank" rel="noopener" data-track="whatsapp" data-place="final"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg>Demander une démo</a>
       </div>
     </div>
-
-    <div class="hero-stage">
-      <div class="browser-frame">
-        <div class="browser-tabs">
-          <div class="browser-tab active"><img src="/assets/favicon-16.png" alt=""><span>STOCKAM — Tableau de bord</span><span class="tab-x">&times;</span></div>
-        </div>
-        <div class="browser-toolbar">
-          <div class="browser-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg>
-          </div>
-          <div class="browser-url">
-            <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-            <span class="url-domain">app.stockam.app</span><span class="url-path">/tableau-de-bord</span>
-          </div>
-          <div class="browser-right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.5-3.7-2.8-3.7 2.8 1.4-4.5L6 6.5h4.5z"/></svg>
-            <div class="browser-avatar">S</div>
-          </div>
-        </div>
-        <img class="shot" src="/assets/dashboard.webp" alt="Tableau de bord STOCKAM affichant le chiffre d'affaires du jour, le solde de caisse et les alertes de stock faible" loading="eager" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero-phone">
-        <img src="/assets/mobile1.webp" alt="Version mobile du tableau de bord STOCKAM sur téléphone" loading="eager" decoding="async">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="modules" id="modules">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow eyebrow-dark"><span class="pip"></span> Un seul outil</div>
-      <h2>Tout ce qu'il faut pour piloter un commerce, réuni au même endroit.</h2>
-      <p>Fini les cahiers, les carnets de vente et les calculs de tête. Chaque module de STOCKAM parle aux autres&nbsp;: une vente met à jour le stock, la caisse et le journal comptable, en une seule action.</p>
-    </div>
-
-    <div class="module-grid reveal">
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg></div>
-        <h3>Produits</h3>
-        <p>Votre catalogue avec prix d'achat, prix de vente et référence, pour ne plus improviser un prix devant un client.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
-        <h3>Stocks</h3>
-        <p>Quantités mises à jour à chaque vente et alertes automatiques dès qu'un article passe sous son seuil minimum.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
-        <h3>Ventes</h3>
-        <p>Enregistrez une vente en quelques secondes depuis un téléphone, même debout derrière le comptoir.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
-        <h3>Clients</h3>
-        <p>Un historique par client pour repérer vos plus fidèles acheteurs et relancer ceux qui doivent encore payer.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <h3>Fournisseurs</h3>
-        <p>Gardez vos contacts et vos conditions d'achat à portée de main pour négocier vos prochains réassorts.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
-        <h3>Livre journal</h3>
-        <p>Entrées et sorties classées automatiquement, avec un solde toujours juste. Exportable en PDF pour vos partenaires.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>Dépenses</h3>
-        <p>Notez transport, loyer ou petites charges au fil de l'eau pour connaître votre vrai bénéfice, pas seulement vos ventes.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg></div>
-        <h3>Statistiques</h3>
-        <p>Fonds de roulement, valeur du stock, chiffre d'affaires et bénéfices calculés en temps réel, jour, semaine ou mois.</p>
-      </div>
-      <div class="module">
-        <div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-        <h3>Mon équipe</h3>
-        <p>Ajoutez vendeurs ou gérants avec des accès adaptés, pour savoir qui a fait quoi et quand.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tour" aria-label="Découverte détaillée de l'interface STOCKAM">
-  <div class="wrap">
-
-    <div class="tour-row reveal">
-      <div class="tour-copy">
-        <div class="eyebrow eyebrow-dark">Ventes</div>
-        <h3>Enregistrez une vente, encaissez, c'est fait.</h3>
-        <p>Chaque vente enregistrée met à jour votre stock et votre solde de caisse au même instant. Le statut de paiement est visible d'un coup d'œil pour suivre les impayés.</p>
-        <ul class="tour-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Référence de vente générée automatiquement</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Export du reçu en PDF pour le client</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Modification ou annulation possibles en un clic</li>
-        </ul>
-      </div>
-      <div class="browser-frame">
-        <div class="browser-tabs">
-          <div class="browser-tab active"><img src="/assets/favicon-16.png" alt=""><span>STOCKAM — Ventes</span><span class="tab-x">&times;</span></div>
-        </div>
-        <div class="browser-toolbar">
-          <div class="browser-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg>
-          </div>
-          <div class="browser-url">
-            <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-            <span class="url-domain">app.stockam.app</span><span class="url-path">/ventes</span>
-          </div>
-          <div class="browser-right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.5-3.7-2.8-3.7 2.8 1.4-4.5L6 6.5h4.5z"/></svg>
-            <div class="browser-avatar">S</div>
-          </div>
-        </div>
-        <img class="shot" src="/assets/ventes.webp" alt="Page Ventes de STOCKAM listant l'historique des ventes avec référence, statut de paiement et montant" loading="lazy" decoding="async">
-      </div>
-    </div>
-
-    <div class="tour-row reverse reveal">
-      <div class="tour-copy">
-        <div class="eyebrow eyebrow-dark">Produits</div>
-        <h3>Un catalogue qui calcule votre marge à votre place.</h3>
-        <p>Renseignez le prix d'achat et le prix de vente une seule fois : STOCKAM affiche ensuite votre stock, votre statut produit et vous alerte avant la rupture.</p>
-        <ul class="tour-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Recherche instantanée par nom ou référence</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Catégories personnalisables pour organiser un grand catalogue</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Seuil de stock minimum défini par produit</li>
-        </ul>
-      </div>
-      <div class="browser-frame">
-        <div class="browser-tabs">
-          <div class="browser-tab active"><img src="/assets/favicon-16.png" alt=""><span>STOCKAM — Produits</span><span class="tab-x">&times;</span></div>
-        </div>
-        <div class="browser-toolbar">
-          <div class="browser-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg>
-          </div>
-          <div class="browser-url">
-            <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-            <span class="url-domain">app.stockam.app</span><span class="url-path">/produits</span>
-          </div>
-          <div class="browser-right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.5-3.7-2.8-3.7 2.8 1.4-4.5L6 6.5h4.5z"/></svg>
-            <div class="browser-avatar">S</div>
-          </div>
-        </div>
-        <img class="shot" src="/assets/produits.webp" alt="Page Produits de STOCKAM avec liste des articles, prix d'achat, prix de vente et niveau de stock" loading="lazy" decoding="async">
-      </div>
-    </div>
-
-    <div class="tour-row reveal">
-      <div class="tour-copy">
-        <div class="eyebrow eyebrow-dark">Stocks</div>
-        <h3>Chaque mouvement de stock, tracé automatiquement.</h3>
-        <p>Entrées, sorties, motif et référence de vente associée : vous savez toujours pourquoi une quantité a changé, sans tenir de cahier à part.</p>
-        <ul class="tour-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Historique complet des mouvements d'entrée et de sortie</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Onglet dédié aux alertes de stock faible</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Ajustement manuel possible pour un inventaire</li>
-        </ul>
-      </div>
-      <div class="browser-frame">
-        <div class="browser-tabs">
-          <div class="browser-tab active"><img src="/assets/favicon-16.png" alt=""><span>STOCKAM — Stocks</span><span class="tab-x">&times;</span></div>
-        </div>
-        <div class="browser-toolbar">
-          <div class="browser-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg>
-          </div>
-          <div class="browser-url">
-            <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-            <span class="url-domain">app.stockam.app</span><span class="url-path">/stocks</span>
-          </div>
-          <div class="browser-right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.5-3.7-2.8-3.7 2.8 1.4-4.5L6 6.5h4.5z"/></svg>
-            <div class="browser-avatar">S</div>
-          </div>
-        </div>
-        <img class="shot" src="/assets/stocks.webp" alt="Page Gestion des stocks de STOCKAM avec historique des mouvements et alertes de stock faible" loading="lazy" decoding="async">
-      </div>
-    </div>
-
-    <div class="tour-row reverse reveal">
-      <div class="tour-copy">
-        <div class="eyebrow eyebrow-dark">Statistiques</div>
-        <h3>Votre rentabilité, visible en un coup d'œil.</h3>
-        <p>Fonds de roulement, valeur du stock, créances clients et dettes fournisseurs réunis sur un seul écran, avec le chiffre d'affaires et le coût des marchandises du jour, de la semaine ou du mois choisi.</p>
-        <ul class="tour-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Calcul automatique du fonds de roulement disponible</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Filtres Aujourd'hui, Cette semaine, Ce mois ou période personnalisée</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Disponible dans les formules Pro</li>
-        </ul>
-      </div>
-      <div class="browser-frame">
-        <div class="browser-tabs">
-          <div class="browser-tab active"><img src="/assets/favicon-16.png" alt=""><span>STOCKAM — Statistiques</span><span class="tab-x">&times;</span></div>
-        </div>
-        <div class="browser-toolbar">
-          <div class="browser-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg>
-          </div>
-          <div class="browser-url">
-            <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-            <span class="url-domain">app.stockam.app</span><span class="url-path">/stats</span>
-          </div>
-          <div class="browser-right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.5-3.7-2.8-3.7 2.8 1.4-4.5L6 6.5h4.5z"/></svg>
-            <div class="browser-avatar">S</div>
-          </div>
-        </div>
-        <img class="shot" src="/assets/stats.webp" alt="Page Statistiques de STOCKAM affichant le fonds de roulement, la valeur du stock, le solde de caisse et la performance du jour" loading="lazy" decoding="async">
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="spotlight" id="comptabilite">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><span class="pip"></span> Ce qui change vraiment</div>
-      <h2>Votre livre journal se tient tout seul, ligne par ligne.</h2>
-      <p class="lede">La plupart des commerces perdent le fil de leur trésorerie faute de temps. STOCKAM transforme chaque vente et chaque dépense en une écriture comptable, classée et datée, sans que vous ayez à ouvrir un cahier.</p>
-      <ul class="spot-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Total des entrées et sorties calculé automatiquement, filtrable par période.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Export en PDF pour vos échanges avec un comptable ou une banque.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Solde toujours à jour, pour savoir ce qu'il vous reste réellement.</li>
-      </ul>
-      <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-primary">Essayer le module comptable</a>
-    </div>
-
-    <div class="browser-frame reveal">
-      <div class="browser-tabs">
-        <div class="browser-tab active"><img src="/assets/favicon-16.png" alt=""><span>STOCKAM — Livre Journal</span><span class="tab-x">&times;</span></div>
-      </div>
-      <div class="browser-toolbar">
-        <div class="browser-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg>
-        </div>
-        <div class="browser-url">
-          <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-          <span class="url-domain">app.stockam.app</span><span class="url-path">/livre-journal</span>
-        </div>
-        <div class="browser-right">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l1.5 4.5H18l-3.7 2.7 1.4 4.5-3.7-2.8-3.7 2.8 1.4-4.5L6 6.5h4.5z"/></svg>
-          <div class="browser-avatar">S</div>
-        </div>
-      </div>
-      <img class="shot" src="/assets/livre_journal.webp" alt="Livre journal STOCKAM avec total des entrées, total des sorties et solde actuel" loading="lazy" decoding="async">
-    </div>
-  </div>
-</section>
-
-<section class="pwa" id="pwa">
-  <div class="wrap">
-    <div class="phones-wrap">
-      <div class="pwa-phones">
-        <div class="phone-shell">
-          <img src="/assets/mobile1.webp" alt="Tableau de bord STOCKAM sur téléphone, prêt à être installé comme application" loading="lazy" decoding="async">
-        </div>
-        <div class="phone-shell">
-          <img src="/assets/mobile2.webp" alt="Menu Plus de fonctions de STOCKAM sur mobile donnant accès à Clients, Fournisseurs, Journal et Dépenses" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div class="eyebrow"><span class="pip"></span> Progressive Web App</div>
-      <h2 style="font-size:clamp(1.65rem,3vw,2.2rem); letter-spacing:-0.015em; margin:0 0 10px;">Une vraie application, sans passer par un store.</h2>
-      <p style="color:var(--slate); font-size:1.02rem; line-height:1.6; max-width:460px; margin:0;">STOCKAM s'installe depuis votre navigateur et reste pratique même quand la connexion coupe un instant.</p>
-      <ul class="pwa-steps">
-        <li><span class="num">1</span><div><h4>Ouvrez STOCKAM dans votre navigateur</h4><p>Sur Chrome (Android) ou Safari (iPhone), depuis votre téléphone ou votre ordinateur.</p></div></li>
-        <li><span class="num">2</span><div><h4>Ajoutez à l'écran d'accueil</h4><p>Une seule pression, et l'icône STOCKAM apparaît à côté de vos autres applications.</p></div></li>
-        <li><span class="num">3</span><div><h4>Travaillez comme sur une app native</h4><p>Plein écran, rapide, et vos dernières données restent accessibles hors connexion.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="pricing" id="tarifs">
-  <div class="wrap">
-    <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
-      <div class="eyebrow eyebrow-dark" style="margin-left:auto; margin-right:auto;"><span class="pip"></span> Tarifs</div>
-      <h2>Un plan pour chaque taille de commerce.</h2>
-      <p>14 jours gratuits sur les deux formules, sans carte bancaire. Changez de plan à tout moment.</p>
-    </div>
-
-    <div class="billing-wrap reveal">
-      <div class="billing-toggle">
-        <button class="active" id="btnMonthly">Mensuel</button>
-        <button id="btnAnnual">Annuel <span class="save-pill">2 mois offerts</span></button>
-      </div>
-    </div>
-
-    <div class="plans reveal">
-      <div class="plan pop">
-        <div class="plan-tag">Le plus populaire</div>
-        <h3>Business</h3>
-        <p class="plan-desc">Tout pour gérer votre commerce et suivre vos bénéfices.</p>
-        <div class="plan-price"><span class="amt" data-monthly="5 900" data-annual="59 000" data-monthly-equiv="4 917">5 900</span> <span class="per">F CFA / mois</span></div>
-        <div class="plan-note" data-annual-note> </div>
-        <div class="plan-trial">14 jours gratuits</div>
-        <ul class="plan-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Produits illimités</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> 3 utilisateurs max</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Ventes &amp; stock</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Journal comptable</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Clients &amp; fournisseurs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Statistiques &amp; bénéfices</li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg> Export PDF</li>
-        </ul>
-        <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-primary btn-block">Choisir Business</a>
-      </div>
-
-      <div class="plan">
-        <h3>Pro</h3>
-        <p class="plan-desc">Pour les équipes : utilisateurs illimités et rapports PDF.</p>
-        <div class="plan-price"><span class="amt" data-monthly="11 900" data-annual="119 000" data-monthly-equiv="9 917">11 900</span> <span class="per">F CFA / mois</span></div>
-        <div class="plan-note" data-annual-note> </div>
-        <div class="plan-trial">14 jours gratuits</div>
-        <ul class="plan-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Produits illimités</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Utilisateurs illimités</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Ventes &amp; stock</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Journal comptable</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Clients &amp; fournisseurs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Statistiques &amp; bénéfices</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Export PDF + support prioritaire</li>
-        </ul>
-        <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-ghost btn-block">Choisir Pro</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="testimonials" id="avis">
-  <div class="wrap">
-    <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
-      <div class="eyebrow" style="margin-left:auto; margin-right:auto;"><span class="pip"></span> Cas d'usage</div>
-      <h2>Comment des commerces utilisent STOCKAM au quotidien ?</h2>
-    </div>
-
-    <div class="t-grid reveal">
-      <div class="t-card">
-        <p class="t-quote">« Avant, je notais les ventes sur un carnet et je perdais toujours le fil en fin de mois. Avec STOCKAM, j'ouvre le livre journal et je sais exactement combien il me reste en caisse. »</p>
-        <div class="t-person">
-          <div class="t-avatar" style="background:#F97316;">AK</div>
-          <div>
-            <div class="t-name">Aminata K.</div>
-            <div class="t-role">Quincaillerie, Bamako</div>
-          </div>
-        </div>
-      </div>
-      <div class="t-card">
-        <p class="t-quote">« Les alertes de stock faible m'évitent les ruptures pendant les périodes de forte demande. Je réapprovisionne avant d'être à zéro, plus après. »</p>
-        <div class="t-person">
-          <div class="t-avatar" style="background:#16A34A;">MC</div>
-          <div>
-            <div class="t-name">Moussa C.</div>
-            <div class="t-role">Boutique d'électroménager, Abidjan</div>
-          </div>
-        </div>
-      </div>
-      <div class="t-card">
-        <p class="t-quote">« Je gère la boutique avec ma sœur. Chacune a son accès, et je vois qui a enregistré quelle vente. Ça a mis fin aux désaccords sur la caisse en fin de journée. »</p>
-        <div class="t-person">
-          <div class="t-avatar" style="background:#2563eb;">FD</div>
-          <div>
-            <div class="t-name">Fatoumata D.</div>
-            <div class="t-role">Boutique de tissus, Ouagadougou</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="t-note">Les utilisateurs de STOCKAM partagent leur expérience.</p>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow eyebrow-dark">Questions</div>
-      <h2>Ce qu'on nous demande le plus souvent.</h2>
-    </div>
-    <div class="faq-list reveal">
-      <div class="faq-item">
-        <button class="faq-q">Pourquoi payer alors qu'un cahier est gratuit ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Un cahier ne calcule rien, ne vous alerte pas avant une rupture de stock et disparaît en cas de perte, de vol ou de dégât des eaux. Pour 5 900 F CFA par mois, soit moins de 200 F CFA par jour, STOCKAM fait ces calculs à votre place et garde vos données en sécurité, consultables depuis n'importe quel appareil.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Dois-je installer un logiciel ou acheter du matériel de caisse ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Non. STOCKAM fonctionne dans votre navigateur et s'installe comme une application en un geste, sur téléphone comme sur ordinateur. Aucune caisse enregistreuse ni imprimante n'est nécessaire pour démarrer, aujourd'hui même.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Que se passe-t-il si je perds mon téléphone ou que j'en change ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Vos données sont enregistrées en ligne, pas sur l'appareil. Reconnectez-vous simplement avec votre compte depuis un nouveau téléphone ou un ordinateur, et vous retrouvez l'intégralité de vos produits, ventes et écritures comptables, sans rien avoir perdu.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">STOCKAM fonctionne-t-il sans internet en permanence ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>STOCKAM est pensé pour les réseaux instables d'Afrique de l'Ouest. Vos dernières données restent consultables hors connexion, et tout se resynchronise automatiquement dès que le réseau revient. Une seule connexion stable par jour suffit.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Je ne suis pas à l'aise avec la technologie, est-ce compliqué ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Si vous savez utiliser WhatsApp, vous savez utiliser STOCKAM. L'interface a été conçue pour des commerçants sans formation informatique : peu d'étapes, du vocabulaire simple, et une vente qui s'enregistre en quelques secondes.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Le module comptable remplace-t-il un vrai comptable ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Il tient votre livre journal au jour le jour et l'exporte en PDF, ce qui facilite grandement le travail avec un comptable, sans le remplacer sur les questions fiscales et juridiques.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">Puis-je changer de plan, arrêter, et mes données sont-elles en sécurité ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
-        <div class="faq-a"><p>Oui, à tout moment depuis votre profil, sans engagement ni pénalité. Chaque commerce dispose de son propre espace sécurisé, strictement séparé de celui des autres utilisateurs de STOCKAM, et vos écritures restent intactes lors d'un changement de formule.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final-cta">
-  <div class="wrap">
-    <h2>Prêt à savoir, chaque soir,<br>ce qu'il vous reste vraiment en caisse ?</h2>
-    <p>14 jours gratuits. Sans carte bancaire. Résiliable à tout moment.</p>
-    <div class="final-ctas">
-      <a href="https://app.stockam.app/" target="_blank" rel="noopener" class="btn btn-primary">Démarrer gratuitement</a>
-      <a href="#modules" class="btn btn-ghost">Revoir les fonctionnalités</a>
-    </div>
-  </div>
-</section>
+  </section>
 
 </main>
 
-<footer>
+<!--FOOTER-->
+<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="/assets/logo.png" alt="Logo STOCKAM">
-        <p>L'application de gestion de stock, de caisse et de comptabilité pour les commerces d'Afrique de l'Ouest.</p>
-      </div>
-      <div class="foot-col">
-        <h5>Produit</h5>
-        <ul>
-          <li><a href="#modules">Fonctionnalités</a></li>
-          <li><a href="#comptabilite">Comptabilité</a></li>
-          <li><a href="#pwa">Application PWA</a></li>
-          <li><a href="#tarifs">Tarifs</a></li>
+        <a class="brand" href="/" aria-label="STOCKAM, accueil">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 2.5 22.5h43z" fill="#FB923C"/><path d="M8 22.5h32V40a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#F97316"/><path d="M19.5 30h9v13h-9z" fill="#0B1120"/><rect x="11.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><rect x="30.5" y="25.5" width="6" height="4.5" rx="1" fill="#FED7AA"/><circle cx="40.5" cy="8.5" r="5" fill="#22C55E"/></svg>
+          <span>STOCK<b>AM</b></span>
+        </a>
+        <p>Gestion de stock, de ventes, de caisse et de livre journal pour les commerçants d'Afrique de l'Ouest. Conçu au Mali.</p>
+        <ul class="social" aria-label="Réseaux sociaux">
+          <!-- Quand l'adresse est connue, remplacez le <span> par <a href="URL" rel="noopener">…</a> -->
+          <li><span class="social-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#facebook"/></svg>Facebook : L'École du Commerçant Malien <span class="todo">{{A_FOURNIR: URL}}</span></span></li>
+          <li><span class="social-item"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#tiktok"/></svg>TikTok <span class="todo">{{A_FOURNIR: URL}}</span></span></li>
         </ul>
       </div>
-      <div class="foot-col">
-        <h5>Entreprise</h5>
+      <div>
+        <h2>Produit</h2>
         <ul>
-          <li><a href="#">À propos</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="/#fonctions">Fonctionnalités</a></li>
+          <li><a href="/#tarifs">Tarifs</a></li>
+          <li><a href="/#demo">Vidéo de démonstration</a></li>
+          <li><a href="/#faq">Questions fréquentes</a></li>
         </ul>
       </div>
-      <div class="foot-col">
-        <h5>Légal</h5>
+      <div>
+        <h2>Par métier</h2>
         <ul>
-          <li><a href="/confidentialite.html">Confidentialité</a></li>
-          <li><a href="#">Conditions d'utilisation</a></li>
+          <li><a href="/gestion-stock-boutique-bamako">Boutique</a></li>
+          <li><a href="/logiciel-gestion-quincaillerie-mali">Quincaillerie</a></li>
+          <li><a href="/logiciel-supermarche-mali">Supermarché</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entreprise</h2>
+        <ul>
+          <li><a href="/a-propos">À propos</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="mailto:djamfini@gmail.com">djamfini@gmail.com</a></li>
+          <li><a href="https://djamfini.netlify.app" rel="noopener">Site de Djam Fini</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Légal</h2>
+        <ul>
+          <li><a href="/confidentialite">Confidentialité</a></li>
+          <li><a href="/conditions">Conditions d'utilisation</a></li>
+          <li><button type="button" class="link-btn" data-consent-open>Gérer les cookies</button></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 L'équipe STOCKAM — Tous droits réservés</span>
+    <div class="legal">
+      <p>STOCKAM est un produit de Djam Fini — RCCM : <span class="todo">{{RCCM}}</span> — NIF : <span class="todo">{{NIF}}</span> — Bamako, Mali</p>
+      <p>© 2026 Djam Fini. Tous droits réservés.</p>
     </div>
   </div>
 </footer>
 
-<script>
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  const navScrim = document.getElementById('navScrim');
-
-  function closeMenu(){
-    navLinks.classList.remove('open');
-    navScrim.classList.remove('open');
-    navToggle.textContent = '☰';
-    navToggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('no-scroll');
-  }
-  function openMenu(){
-    navLinks.classList.add('open');
-    navScrim.classList.add('open');
-    navToggle.textContent = '✕';
-    navToggle.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('no-scroll');
-  }
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.contains('open');
-    isOpen ? closeMenu() : openMenu();
-  });
-  navScrim.addEventListener('click', closeMenu);
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => io.observe(el));
-
-  const btnMonthly = document.getElementById('btnMonthly');
-  const btnAnnual = document.getElementById('btnAnnual');
-  const amounts = document.querySelectorAll('.plan-price .amt');
-  const pers = document.querySelectorAll('.plan-price .per');
-  const notes = document.querySelectorAll('[data-annual-note]');
-
-  function setBilling(mode){
-    const isAnnual = mode === 'annual';
-    btnMonthly.classList.toggle('active', !isAnnual);
-    btnAnnual.classList.toggle('active', isAnnual);
-    amounts.forEach(el => { el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly; });
-    pers.forEach(el => { el.textContent = isAnnual ? 'F CFA / an' : 'F CFA / mois'; });
-    notes.forEach(el => {
-      const equiv = el.closest('.plan').querySelector('.amt').dataset.monthlyEquiv;
-      el.textContent = isAnnual ? `Soit ${equiv} F CFA/mois — 2 mois offerts` : '';
-    });
-  }
-  btnMonthly.addEventListener('click', () => setBilling('monthly'));
-  btnAnnual.addEventListener('click', () => setBilling('annual'));
-
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const q = item.querySelector('.faq-q');
-    const a = item.querySelector('.faq-a');
-    q.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(o => {
-        o.classList.remove('open');
-        o.querySelector('.faq-a').style.maxHeight = null;
-      });
-      if (!isOpen) {
-        item.classList.add('open');
-        a.style.maxHeight = a.scrollHeight + 'px';
-      }
-    });
-  });
-
-  const header = document.querySelector('header');
-  window.addEventListener('scroll', () => {
-    header.style.boxShadow = window.scrollY > 8 ? '0 8px 24px -12px rgba(0,0,0,0.5)' : 'none';
-  });
-</script>
-
+<a class="wa-float" href="https://wa.me/22379740816?text=Bonjour%2C%20j'ai%20une%20question%20sur%20STOCKAM." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp" data-track="whatsapp" data-place="flottant"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg></a>
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="barre-mobile">Essai gratuit 14 jours</a>
+  <a class="btn btn-wa" href="https://wa.me/22379740816?text=Bonjour%2C%20j'ai%20une%20question%20sur%20STOCKAM." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp" data-track="whatsapp" data-place="barre-mobile"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg></a>
+</div>
+<!--/FOOTER-->
 </body>
 </html>
