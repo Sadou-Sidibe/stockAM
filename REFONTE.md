@@ -20,7 +20,7 @@ Rien n'a été déployé ni poussé. La branche part de `origin/main` (commit `f
    - économie annuelle en F CFA et coût par jour ;
    - boutons `?plan=business` et `?plan=pro` ;
    - badge « 2 mois offerts » lisible en mode Annuel ;
-   - ligne de rassurance (mobile money, sans engagement, aide à la mise en route) ;
+   - ligne de rassurance (Orange Money, Moov Money, Wave ou carte bancaire ; sans engagement ; aide à la mise en route) ;
    - phrase « Plusieurs boutiques ? » qui renvoie vers WhatsApp.
 9. **Vos données sont en sécurité** : uniquement des affirmations tirées de votre page Confidentialité.
 10. **Témoignages** : composant prêt (photo de la boutique, résultat chiffré, nom du commerce, ville), **masqué** tant qu'il n'y a pas de vrais avis. Les 3 faux témoignages sont supprimés.
@@ -43,7 +43,7 @@ Chaque page métier contient les difficultés propres au métier, ce que STOCKAM
 
 ### Vocabulaire
 - « Application PWA » devient « S'installe sur votre téléphone comme une application ».
-- « Sans carte bancaire » devient « Payez par mobile money ».
+- « Sans carte bancaire » devient « Payez par Orange Money, Moov Money, Wave ou carte bancaire ». Le prestataire de paiement n'est nommé nulle part sur le site, à votre demande.
 - « Moins qu'un plein de crédit » devient « moins de 200 F CFA par jour ».
 
 ### Exactitude des affirmations
@@ -205,7 +205,6 @@ Pour chacun : remplacez le `<span class="social-item">` par un `<a href="URL" re
 ### Offre, paiement et produit
 | Emplacement | Fichiers |
 |---|---|
-| Opérateurs mobile money acceptés via Ligdicash (Orange Money, Moov Money, Wave… ?) | `index.html` : ligne de rassurance des tarifs, FAQ, JSON-LD |
 | Hors connexion : peut-on enregistrer une vente sans réseau, ou seulement consulter ? | `index.html` : FAQ et JSON-LD |
 | Sauvegardes automatiques : existence et fréquence (une carte ne sera ajoutée que si c'est confirmé) | `index.html`, section Sécurité (commentaire) |
 
@@ -270,7 +269,7 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 ## 7. Avant la mise en ligne
 
 1. Remplir les emplacements de la section 4, ou au minimum RCCM, NIF et le numéro WhatsApp.
-2. Faire relire `confidentialite.html` et `conditions.html` par un juriste.
+2. Faire relire `confidentialite.html` et `conditions.html` par un juriste. Lui demander s'il faut nommer le prestataire de paiement dans la Politique de confidentialité (il y figure comme « Prestataire de paiement en ligne »), et confirmer que vous ne recevez jamais les numéros de carte bancaire.
 3. Vérifier les captures (vrais chiffres, voir la section 3).
 4. Fusionner `refonte-site` dans `main`, puis pousser. Netlify déploiera.
 5. Relancer Lighthouse sur https://stockam.app (mobile).

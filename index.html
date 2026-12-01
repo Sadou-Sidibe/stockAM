@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STOCKAM — Logiciel de gestion de stock, ventes et caisse au Mali</title>
-<meta name="description" content="Gérez votre stock, vos ventes, votre caisse et votre bénéfice depuis votre téléphone. Conçu au Mali pour les commerçants d'Afrique de l'Ouest. Essai gratuit de 14 jours, paiement par mobile money.">
+<meta name="description" content="Gérez votre stock, vos ventes, votre caisse et votre bénéfice depuis votre téléphone. Conçu au Mali pour les commerçants d'Afrique de l'Ouest. Essai gratuit de 14 jours, puis paiement par Orange Money, Moov Money, Wave ou carte bancaire.">
 <link rel="canonical" href="https://stockam.app/">
 <link rel="preload" as="image" href="/assets/screens/dashboard-desktop.webp" media="(min-width: 900px)" fetchpriority="high">
 <meta name="theme-color" content="#0B1120">
@@ -79,7 +79,7 @@
     { "@type": "Question", "name": "Faut-il acheter un ordinateur ou une caisse enregistreuse ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Un téléphone avec internet suffit. STOCKAM fonctionne aussi sur ordinateur si vous en avez un. Pas besoin de caisse enregistreuse ni d'imprimante pour commencer." } },
     { "@type": "Question", "name": "Et si la connexion internet coupe ?", "acceptedAnswer": { "@type": "Answer", "text": "STOCKAM est pensé pour les réseaux instables. Si la connexion coupe un instant, vos dernières informations restent affichées. {{A_FOURNIR: préciser si l'on peut enregistrer une vente sans réseau}}" } },
     { "@type": "Question", "name": "Je ne suis pas à l'aise avec le téléphone. C'est compliqué ?", "acceptedAnswer": { "@type": "Answer", "text": "Si vous savez utiliser WhatsApp, vous saurez utiliser STOCKAM : peu d'étapes et des mots simples. Et si vous bloquez, écrivez-nous sur WhatsApp : nous vous aidons à démarrer." } },
-    { "@type": "Question", "name": "Comment payer l'abonnement ?", "acceptedAnswer": { "@type": "Answer", "text": "Par mobile money, en ligne, via Ligdicash. Pas besoin de carte bancaire. {{A_FOURNIR: opérateurs acceptés}}" } },
+    { "@type": "Question", "name": "Comment payer l'abonnement ?", "acceptedAnswer": { "@type": "Answer", "text": "Par Orange Money, Moov Money, Wave ou carte bancaire, au mois ou à l'année (2 mois offerts à l'année)." } },
     { "@type": "Question", "name": "Que se passe-t-il si je perds mon téléphone ?", "acceptedAnswer": { "@type": "Answer", "text": "Vos données sont enregistrées en ligne, pas dans le téléphone. Reconnectez-vous avec votre compte depuis un autre téléphone ou un ordinateur : vous retrouvez vos produits, vos ventes et votre livre journal." } },
     { "@type": "Question", "name": "Puis-je changer de formule ou arrêter ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, à tout moment depuis votre profil, sans engagement ni pénalité. Vos données restent intactes quand vous changez de formule." } },
     { "@type": "Question", "name": "Le livre journal remplace-t-il un comptable ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Il note chaque entrée et chaque sortie d'argent au jour le jour, ce qui facilite beaucoup le travail avec un comptable. Avec la formule Pro, vous pouvez l'exporter en PDF. Pour les questions fiscales et juridiques, un comptable reste nécessaire." } }
@@ -127,7 +127,7 @@
           <a class="btn btn-ghost" href="#demo"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#play"/></svg>Comment ça marche</a>
         </div>
         <ul class="checks">
-          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Payez par mobile money</li>
+          <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Payez par Orange Money, Moov Money, Wave ou carte bancaire</li>
           <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Sans engagement</li>
           <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>S'installe sur votre téléphone comme une application</li>
         </ul>
@@ -396,7 +396,7 @@
         </article>
       </div>
       <ul class="reassure">
-        <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg><span>Payez par mobile money via Ligdicash <span class="todo">{{A_FOURNIR: opérateurs acceptés}}</span></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Payez par Orange Money, Moov Money, Wave ou carte bancaire</li>
         <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Sans engagement</li>
         <li><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Aide à la mise en route sur WhatsApp</li>
       </ul>
@@ -470,7 +470,7 @@
         <details><summary>Faut-il acheter un ordinateur ou une caisse enregistreuse ?</summary><div class="answer"><p>Non. Un téléphone avec internet suffit. STOCKAM fonctionne aussi sur ordinateur si vous en avez un. Pas besoin de caisse enregistreuse ni d'imprimante pour commencer.</p></div></details>
         <details><summary>Et si la connexion internet coupe ?</summary><div class="answer"><p>STOCKAM est pensé pour les réseaux instables. Si la connexion coupe un instant, vos dernières informations restent affichées. <span class="todo">{{A_FOURNIR: préciser si l'on peut enregistrer une vente sans réseau}}</span></p></div></details>
         <details><summary>Je ne suis pas à l'aise avec le téléphone. C'est compliqué ?</summary><div class="answer"><p>Si vous savez utiliser WhatsApp, vous saurez utiliser STOCKAM : peu d'étapes et des mots simples. Et si vous bloquez, <a class="link" href="https://wa.me/22379740816?text=Bonjour%2C%20j'ai%20besoin%20d'aide%20pour%20d%C3%A9marrer%20avec%20STOCKAM." target="_blank" rel="noopener" data-track="whatsapp" data-place="faq">écrivez-nous sur WhatsApp</a> : nous vous aidons à démarrer.</p></div></details>
-        <details><summary>Comment payer l'abonnement ?</summary><div class="answer"><p>Par mobile money, en ligne, via Ligdicash. Pas besoin de carte bancaire. <span class="todo">{{A_FOURNIR: opérateurs acceptés}}</span></p></div></details>
+        <details><summary>Comment payer l'abonnement ?</summary><div class="answer"><p>Par Orange Money, Moov Money, Wave ou carte bancaire, au mois ou à l'année (2 mois offerts à l'année).</p></div></details>
         <details><summary>Que se passe-t-il si je perds mon téléphone ?</summary><div class="answer"><p>Vos données sont enregistrées en ligne, pas dans le téléphone. Reconnectez-vous avec votre compte depuis un autre téléphone ou un ordinateur : vous retrouvez vos produits, vos ventes et votre livre journal.</p></div></details>
         <details><summary>Puis-je changer de formule ou arrêter ?</summary><div class="answer"><p>Oui, à tout moment depuis votre profil, sans engagement ni pénalité. Vos données restent intactes quand vous changez de formule.</p></div></details>
         <details><summary>Le livre journal remplace-t-il un comptable ?</summary><div class="answer"><p>Non. Il note chaque entrée et chaque sortie d'argent au jour le jour, ce qui facilite beaucoup le travail avec un comptable. Avec la formule Pro, vous pouvez l'exporter en PDF. Pour les questions fiscales et juridiques, un comptable reste nécessaire.</p></div></details>
@@ -482,7 +482,7 @@
   <section class="section cta-final" aria-labelledby="titre-final">
     <div class="wrap">
       <h2 id="titre-final">Prêt à savoir, chaque soir, ce que vous avez vraiment gagné ?</h2>
-      <p>14 jours gratuits. Ensuite, paiement par mobile money. Sans engagement.</p>
+      <p>14 jours gratuits. Ensuite, paiement par Orange Money, Moov Money, Wave ou carte bancaire. Sans engagement.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://app.stockam.app/" data-track="essai_gratuit" data-place="final">Commencer l'essai gratuit</a>
         <a class="btn btn-wa" href="https://wa.me/22379740816?text=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20STOCKAM%20pour%20mon%20commerce." target="_blank" rel="noopener" data-track="whatsapp" data-place="final"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg>Demander une démo</a>
