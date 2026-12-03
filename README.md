@@ -20,6 +20,7 @@ assets/fonts/                    Inter et Space Grotesk (sous-ensemble latin)
 assets/img/                      Logo SVG, sprite d'icônes, icônes, image de partage
 assets/screens/                  Captures de l'application (WebP)
 outils/synchroniser.py           Recopie en-tête, pied de page et <head> dans toutes les pages
+outils/apercu.py                 Aperçu local qui se comporte comme Netlify
 netlify.toml                     Cache, en-têtes de sécurité, fichiers internes bloqués
 REFONTE.md                       Bilan de la refonte et liste des éléments à fournir
 ```
@@ -37,4 +38,12 @@ Netlify sert `/contact` à partir de `contact.html` : les liens internes n'ont d
 
 ## Aperçu local
 
-N'importe quel serveur statique convient, par exemple `npx netlify dev` ou `python3 -m http.server`. Avec un serveur simple, les adresses sans `.html` (`/contact`) ne fonctionnent pas : ouvrez `/contact.html`.
+Depuis la racine du dépôt :
+
+```
+python3 outils/apercu.py
+```
+
+puis ouvrez http://localhost:8788. Ce petit serveur se comporte comme Netlify : `/contact` sert `contact.html`, et une adresse inconnue affiche la page 404.
+
+Évitez Live Server (VS Code, port 5500) : les liens entre les pages y mènent à une erreur, car il ne sait pas servir `/contact`. Il insère aussi un script dans les fichiers SVG. Pour cette raison, n'écrivez jamais de balise svg fermante dans un commentaire de `assets/img/icons.svg` : Live Server y glisserait son script et toutes les icônes disparaîtraient.

@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<!-- Pictos STOCKAM. Utilisation : <svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>
-     Si vous modifiez ce fichier, renommez-le (ex. icons-2.svg) : /assets/* est mis en cache un an. -->
+<!-- Pictos STOCKAM, appelés avec <use href="/assets/img/icons.svg#check"/> (exemples dans index.html).
+     Ne pas écrire de balise svg fermante dans ce commentaire : Live Server (VS Code) y insère son script et casse le fichier.
+     Si vous modifiez ce fichier une fois le site en ligne, renommez-le (ex. icons-2.svg) : /assets/* est mis en cache un an. -->
 <defs>
 <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
