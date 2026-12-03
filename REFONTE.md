@@ -14,7 +14,7 @@ Rien n'a été déployé ni poussé. La branche part de `origin/main` (commit `f
 3. **Pour qui** : 6 pictos par métier, dont 3 renvoient vers une page métier.
 4. **6 bénéfices courts**. Ils remplacent les 9 cartes et les 4 sections détaillées, qui se répétaient.
 5. Trois sections fortes avec captures zoomées et repères numérotés : **Vendre**, **Suivre le stock**, **Connaître son bénéfice**. Le « fonds de roulement » y est expliqué en mots simples.
-6. **Vidéo de démonstration** : c'est la cible du bouton « Comment ça marche ». Rien n'est chargé avant le clic.
+6. **Vidéo de démonstration** : section prête mais masquée tant qu'il n'y a pas de vidéo. En attendant, le bouton « Comment ça marche » mène à « Démarrer en 3 étapes ». Rien n'est chargé avant le clic.
 7. **Démarrer en 3 étapes**, avec les consignes d'installation sur Android et iPhone.
 8. **Tarifs** :
    - économie annuelle en F CFA et coût par jour ;
@@ -178,38 +178,35 @@ Les anciennes images (`assets/dashboard.webp`, `mobile1.webp`, etc.) sont **cons
 
 ---
 
-## 4. Liste complète des emplacements `{{A_FOURNIR}}`
+## 4. Emplacements à remplir
 
-Les emplacements visibles sur le site sont surlignés en jaune (classe `.todo`). Une recherche de `{{` dans le dépôt les retrouve tous.
+Il ne reste **aucun emplacement visible** sur le site. À votre demande, les informations que vous n'aviez pas ont été retirées au lieu de rester en attente. Une recherche de `{{` dans le dépôt ne trouve plus que le modèle de témoignage (masqué) et les identifiants de mesure (`site.js`).
 
-### Entreprise et légal
-| Emplacement | Fichiers |
+### Informations reçues et intégrées
+- **Hors connexion** : on peut enregistrer une vente sans connexion, elle se synchronise au retour du réseau (FAQ et JSON-LD).
+- **Essai** : 14 jours avec toutes les fonctionnalités ; ensuite, consultation des données possible mais plus de vente sans abonnement (Conditions, section 5 ; texte d'introduction des tarifs).
+- **Renouvellement** : pas automatique, paiement à chaque période (Conditions, section 6).
+- **Paiements manuels** Wave et Orange Money : existent toujours (Confidentialité, section 4).
+- **Hébergement** : Netlify pour le site et l'application (Confidentialité, section 4).
+
+### Retiré en attendant
+| Élément | Où le remettre |
 |---|---|
-| Date de publication | `confidentialite`, `conditions` |
-| Pays ou région d'hébergement de la base de données | `confidentialite` (section 4) |
-| Durée de conservation des données de mesure d'audience | `confidentialite` (section 5) |
-| Paiements manuels Wave / Orange Money : existent-ils encore ? Sinon, supprimer la ligne | `confidentialite` (section 4) |
-| Fin de l'essai : que se passe-t-il, et sur quelle formule porte l'essai ? | `conditions` (section 5) |
-| Renouvellement : paiement manuel ou automatique ? | `conditions` (section 6) |
-| Politique de remboursement | `conditions` (section 6) |
-| Préavis en cas de changement de prix (j'ai mis 30 jours) | `conditions` (section 6) |
-| **Relecture par un juriste** (bandeau « BROUILLON » en commentaire en haut des deux fichiers) | `confidentialite.html`, `conditions.html` |
+| Date de « dernière mise à jour » des pages légales | `<p class="note">` en haut de `confidentialite.html` et `conditions.html` |
+| Pays ou région d'hébergement de la base de données | `confidentialite`, section 4 |
+| Durée de conservation des données de mesure d'audience | `confidentialite`, section 5 |
+| Politique de remboursement, préavis en cas de changement de prix | `conditions`, section 6 |
+| Carte « Sauvegardes » | Section Sécurité de l'accueil, seulement si leur existence et leur fréquence sont confirmées |
+| Vidéo de démonstration | Section `#demo` masquée (`hidden`) : suivre le commentaire placé au-dessus |
 
 ### Réseaux sociaux
 TikTok est en place (https://www.tiktok.com/@stockam1.0), avec le logo en couleurs (`assets/img/tiktok.svg`) et l'invitation « Suivez-nous sur TikTok : nous y partageons régulièrement du contenu utile pour les commerçants » : bloc dans « Qui sommes-nous » (accueil), sur la page Contact et dans le pied de page. Facebook est retiré du pied de page pour le moment, à votre demande.
 
 Pour ajouter Facebook plus tard : dans `index.html`, copiez la ligne TikTok du pied de page (bloc `social`), changez l'adresse, le texte et l'icône (`#facebook`, déjà présente dans `assets/img/icons.svg`), ajoutez l'adresse dans `sameAs` (JSON-LD, objet `Brand`), puis lancez `python3 outils/synchroniser.py`.
 
-### Offre, paiement et produit
-| Emplacement | Fichiers |
-|---|---|
-| Hors connexion : peut-on enregistrer une vente sans réseau, ou seulement consulter ? | `index.html` : FAQ et JSON-LD |
-| Sauvegardes automatiques : existence et fréquence (une carte ne sera ajoutée que si c'est confirmé) | `index.html`, section Sécurité (commentaire) |
-
 ### Contenu
 | Emplacement | Fichiers |
 |---|---|
-| `{{VIDEO_DEMO}}` : adresse YouTube (ou identifiant), ou fichier `.mp4`, dans l'attribut `data-video` | `index.html`, section `#demo` |
 | Témoignages réels : photo de la boutique, citation exacte, nom du commerce, métier, ville, résultat chiffré | `index.html`, modèle `<template id="modele-avis">` ; retirer `hidden` de la section `#avis` |
 
 ### Mesure
@@ -236,14 +233,13 @@ Après modification de `site.js`, passez de `?v=1` à `?v=2` dans `index.html`, 
 
 ## 5. Décisions prises par défaut (questions restées sans réponse)
 
-Vous avez validé le plan, mais pas encore répondu aux questions. J'ai donc appliqué la règle « ne rien inventer, ne rien changer à l'offre » :
+Pour les questions restées sans réponse, j'ai appliqué la règle « ne rien inventer, ne rien changer à l'offre » :
 
 | Question | Choix appliqué |
 |---|---|
 | Tarifs | Offre en ligne reprise à l'identique (Business 5 900 F / 59 000 F par an, Pro 11 900 F / 119 000 F par an). Pas de Starter, pas de 4e offre. |
 | Export PDF | Réservé à Pro, avec la mention « Formule Pro » partout où il est cité |
 | Offre « Multi-boutiques » | Pas d'offre. Une phrase renvoie vers WhatsApp, sans rien promettre. |
-| Hors connexion | Texte prudent (« vos dernières informations restent affichées ») et emplacement à confirmer |
 | Mesure d'audience | Bandeau de consentement, outils désactivés tant que les identifiants sont vides |
 
 ---
@@ -265,7 +261,7 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 
 ## 7. Avant la mise en ligne
 
-1. Remplir les emplacements de la section 4. RCCM (ML-BKO-01-2026-A-06086) et NIF (084154766B) sont en place sur toutes les pages et dans le JSON-LD.
+1. Plus aucun emplacement visible. RCCM (ML-BKO-01-2026-A-06086) et NIF (084154766B) sont en place sur toutes les pages et dans le JSON-LD.
 2. Faire relire `confidentialite.html` et `conditions.html` par un juriste. Lui demander s'il faut nommer le prestataire de paiement et l'hébergeur de la base de données dans la Politique de confidentialité (ils y figurent comme « Prestataire de paiement en ligne » et « Hébergeur de la base de données »), et confirmer que vous ne recevez jamais les numéros de carte bancaire.
 3. Vérifier les captures (vrais chiffres, voir la section 3).
 4. Fusionner `refonte-site` dans `main`, puis pousser. Netlify déploiera.
