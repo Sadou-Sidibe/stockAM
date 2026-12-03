@@ -11,7 +11,7 @@ Rien n'a été déployé ni poussé. La branche part de `origin/main` (commit `f
 ### Structure de la page d'accueil
 1. **Accroche** : titre et bouton d'abord sur mobile, puis la seule capture téléphone. Sur ordinateur, la capture ordinateur et la capture téléphone sont superposées.
 2. **Le problème** : argent qui manque, marchandise qui disparaît, rupture, bénéfice inconnu, carnet perdu.
-3. **Pour qui** : 6 pictos par métier, dont 3 renvoient vers une page métier.
+3. **Pour qui** : 8 pictos par métier (dont Beauté et Parfumerie), dont 3 renvoient vers une page métier.
 4. **6 bénéfices courts**. Ils remplacent les 9 cartes et les 4 sections détaillées, qui se répétaient.
 5. Trois sections fortes avec captures zoomées et repères numérotés : **Vendre**, **Suivre le stock**, **Connaître son bénéfice**. Le « fonds de roulement » y est expliqué en mots simples.
 6. **Vidéo de démonstration** : section prête mais masquée tant qu'il n'y a pas de vidéo. En attendant, le bouton « Comment ça marche » mène à « Démarrer en 3 étapes ». Rien n'est chargé avant le clic.
@@ -272,6 +272,6 @@ Je ne les ai pas ajoutées au site sans votre accord. Elles pourraient enrichir 
 ## 8. Maintenance
 
 - **En-tête, pied de page et `<head>` commun** : modifiez-les dans `index.html` uniquement, puis lancez `python3 outils/synchroniser.py`.
-- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=12` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
+- **Cache** : après une modification de `site.css` ou de `site.js`, incrémentez le `?v=` correspondant dans `index.html` (actuellement `site.css?v=13` et `site.js?v=1`), puis synchronisez. Pour une image ou une police, changez son nom.
 - **Numéro WhatsApp** (+223 79 74 08 16, confirmé) : pour le changer, remplacez `22379740816` et `79 74 08 16` dans tous les fichiers HTML et dans le JSON-LD.
 - **Typographie** : les espaces insécables avant `: ? ! ;` sont déjà en place. Respectez-les en ajoutant du texte.

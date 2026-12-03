@@ -164,7 +164,9 @@ a.trade small{color:var(--orange-2);font-weight:600}
 .trades{grid-template-columns:repeat(2,minmax(0,1fr))}
 .trade strong{overflow-wrap:break-word}
 @media (max-width:559px){
-  .trades{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  /* 3 par ligne ; la dernière ligne incomplète est centrée */
+  .trades{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+  .trades>li{flex:0 0 calc((100% - 1rem)/3);min-width:0}
   .trade{flex-direction:column;gap:.4rem;padding:.7rem .25rem;text-align:center}
   .trade-txt{align-items:center}
   .trade small{display:none}
@@ -173,9 +175,8 @@ a.trade small{color:var(--orange-2);font-weight:600}
   .trade strong{font-size:clamp(.72rem,3.4vw,.88rem)}
 }
 @media (min-width:1040px){
-  .trades{grid-template-columns:repeat(6,1fr);gap:.75rem}
-  .trade{flex-direction:column;padding:1.25rem .75rem;text-align:center}
-  .trade-txt{align-items:center}
+  .trades{grid-template-columns:repeat(4,1fr);gap:.75rem}
+  .trade{padding:1rem 1.1rem}
   .trade .ic-box{width:52px;height:52px;border-radius:14px}
 }
 
